@@ -14,7 +14,7 @@ On Windows, install the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotne
 dotnet run -c Release
 ```
 
-For packaged downloads, use [SnapFlow v1.0.0](https://github.com/gruzker/SnapFlow/releases/tag/v1.0.0). Choose [`SnapFlow-Setup.exe`](https://github.com/gruzker/SnapFlow/releases/download/v1.0.0/SnapFlow-Setup.exe) to install, or extract [`SnapFlow-Windows-x64.zip`](https://github.com/gruzker/SnapFlow/releases/download/v1.0.0/SnapFlow-Windows-x64.zip) for portable use. Build artifacts are not committed to this repository. See [QUICKSTART.md](QUICKSTART.md) for the user guide and [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.
+Branded release packages have not been published yet. To build a local Windows x64 installer and portable ZIP, use the Windows build environment and run `./release.ps1` (requires the .NET 8 SDK and Inno Setup 6). This branch does not yet include an MSIX package for Microsoft Store submission. See [QUICKSTART.md](QUICKSTART.md) for the user guide and [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.
 
 New installations save to **Pictures\SnapFlow**. No screenshots, preferences, or personal data are included in the source or release packages.
 
