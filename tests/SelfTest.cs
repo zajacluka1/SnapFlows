@@ -22,7 +22,7 @@ internal static partial class SelfTest
     }
     public static void EditableTextCheck()
     {
-        string folder = Path.Combine(Path.GetTempPath(), "SnipCanvas-editable-text-" + Guid.NewGuid().ToString("N"));
+        string folder = Path.Combine(Path.GetTempPath(), "SnapFlow-editable-text-" + Guid.NewGuid().ToString("N"));
         try
         {
             var data = new byte[600 * 300 * 4]; Array.Fill(data, (byte)255);
@@ -282,7 +282,7 @@ internal static partial class SelfTest
             Require(!window.IsVisible && window.TrayVisible, "Close should keep the tray active");
             window.RestoreFromTray();
             Require(window.IsVisible, "Closed window should reopen from tray");
-            string quitFolder = Path.Combine(Path.GetTempPath(), "SnipCanvas-quit-check-" + Guid.NewGuid().ToString("N"));
+            string quitFolder = Path.Combine(Path.GetTempPath(), "SnapFlow-quit-check-" + Guid.NewGuid().ToString("N"));
             string manualFolder = Path.Combine(quitFolder, "chosen-folder");
             ((CapturePreferences)EditorField("preferences")!).SaveFolder = manualFolder;
             InvokeEditor("SetImage", shareImage);
@@ -331,8 +331,8 @@ internal static partial class SelfTest
 
     private static void TestGlobalShortcut()
     {
-        using var first = new HwndSource(new HwndSourceParameters("SnipCanvas shortcut test") { ParentWindow = new IntPtr(-3) });
-        using var second = new HwndSource(new HwndSourceParameters("SnipCanvas shortcut conflict test") { ParentWindow = new IntPtr(-3) });
+        using var first = new HwndSource(new HwndSourceParameters("SnapFlow shortcut test") { ParentWindow = new IntPtr(-3) });
+        using var second = new HwndSource(new HwndSourceParameters("SnapFlow shortcut conflict test") { ParentWindow = new IntPtr(-3) });
         var frame = new DispatcherFrame();
         bool received = false;
         var original = new CaptureHotkey(0x86, 3); // Ctrl+Alt+F23 avoids the running app's default.
@@ -394,9 +394,9 @@ internal static partial class SelfTest
             Require(window.ActualWidth>=850,"Window failed to lay out");
             TestShortcutPicker(window);
             window.Close();
-            Require(!window.IsVisible, "Close should hide SnipCanvas in the tray");
+            Require(!window.IsVisible, "Close should hide SnapFlow in the tray");
             window.RestoreFromTray();
-            Require(window.IsVisible, "Tray restore should reopen SnipCanvas");
+            Require(window.IsVisible, "Tray restore should reopen SnapFlow");
             window.Quit();
             File.WriteAllText("self-test-result.txt","PASS: image editing and PNG roundtrip; shortcut registration, changes, conflict preservation, validation, persistence, suspension, dispatch, release; shortcut picker keyboard input, reset, cancellation, and layout; window layout and tray restore.");
         }
