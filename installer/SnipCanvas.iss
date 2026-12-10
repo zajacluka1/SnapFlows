@@ -4,7 +4,7 @@
 #define AppVersion GetVersionNumbersString(ReleaseDir + "\SnapFlow.exe")
 
 [Setup]
-AppId={{E6488497-589B-44F1-BBBC-F6A2E58193E8}
+AppId={{D2B7E901-6F4A-48C3-9A15-7C82E5B0A416}
 AppName=SnapFlow
 AppVersion={#AppVersion}
 AppVerName=SnapFlow {#AppVersion}
