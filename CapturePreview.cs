@@ -83,7 +83,7 @@ internal sealed class CapturePreview : Window
         actions.ColumnDefinitions.Add(new ColumnDefinition());
         actions.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         actions.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        var open = Ui.Styled("PrimaryButton", Ui.IconLabel("edit", "Edit", out _, 16), OpenEditor, "Open in the editor to mark it up", "Open screenshot in SnipCanvas");
+        var open = Ui.Styled("PrimaryButton", Ui.IconLabel("edit", "Edit", out _, 16), OpenEditor, "Open in the editor to mark it up", "Open screenshot in SnapFlow");
         open.MinHeight = 36;
         RegisterName("OpenScreenshot", open);
         actions.Children.Add(open);
