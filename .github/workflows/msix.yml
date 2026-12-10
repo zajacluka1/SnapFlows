@@ -80,15 +80,20 @@ jobs:
           $manifestPath = 'Packaging/Package.appxmanifest'
           [xml]$manifest = Get-Content -LiteralPath $manifestPath
           $identityNode = $manifest.SelectSingleNode("/*[local-name()='Package']/*[local-name()='Identity']")
-          $identityNode.SetAttribute('Name', $identityName)
-          $identityNode.SetAttribute('Publisher', $publisher)
           $propertiesNode = $manifest.SelectSingleNode("/*[local-name()='Package']/*[local-name()='Properties']")
-          $propertiesNode.SelectSingleNode("*[local-name()='DisplayName']").InnerText = 'SnapFlow'
-          $propertiesNode.SelectSingleNode("*[local-name()='PublisherDisplayName']").InnerText = $publisherDisplayName
           $visualElements = $manifest.SelectSingleNode("/*[local-name()='Package']/*[local-name()='Applications']/*[local-name()='Application']/*[local-name()='VisualElements']")
           if ($null -eq $identityNode -or $null -eq $propertiesNode -or $null -eq $visualElements) {
               throw 'The MSIX manifest does not contain the expected identity and visual elements.'
           }
+          $displayNameNode = $propertiesNode.SelectSingleNode("*[local-name()='DisplayName']")
+          $publisherDisplayNameNode = $propertiesNode.SelectSingleNode("*[local-name()='PublisherDisplayName']")
+          if ($null -eq $displayNameNode -or $null -eq $publisherDisplayNameNode) {
+              throw 'The MSIX manifest is missing publisher or display-name properties.'
+          }
+          $identityNode.SetAttribute('Name', $identityName)
+          $identityNode.SetAttribute('Publisher', $publisher)
+          $displayNameNode.InnerText = 'SnapFlow'
+          $publisherDisplayNameNode.InnerText = $publisherDisplayName
           $visualElements.SetAttribute('DisplayName', 'SnapFlow')
           $manifest.Save((Join-Path $PWD $manifestPath))
           "MSIX_CHANNEL=$channel" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
