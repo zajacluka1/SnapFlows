@@ -34,3 +34,7 @@ settings.json
 settings.json.tmp
 theme.txt
 SnipCanvas-*.png
+
+# Generated Windows MSIX package outputs and branded manifest images
+Packaging/AppPackages/
+Packaging/Images/*.png
