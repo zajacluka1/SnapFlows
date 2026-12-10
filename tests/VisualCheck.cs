@@ -151,6 +151,7 @@ internal static partial class SelfTest
                 window.PreviewToast("Saved to SnapFlows");
                 Snap(window, "toast-" + mode);
 
+                if (!dark) preferences.SaveFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "SnapFlows");
                 window.ShowSettings(); Snap(window, "settings-" + mode);
                 window.ShowEditor();
             }
