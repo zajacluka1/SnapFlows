@@ -41,7 +41,7 @@ internal static class CapturePreviewTest
             Await((Task)Invoke("Take", "Screen")!);
             Check(!window.IsVisible, "Capture from tray opened the editor");
             Check(!(bool)Field("dirty")!, "Captured image was not marked saved");
-            var files = Directory.GetFiles(folder, "*.png");
+            var files = Directory.GetFiles(folder, "*.png", SearchOption.AllDirectories);
             Check(files.Length == 1, "Capture must save immediately");
             using (var file = File.OpenRead(files[0]))
             {
@@ -113,7 +113,7 @@ internal static class CapturePreviewTest
                 try { Await((Task)Invoke("Take", "Area")!); }
                 finally { cancel.Stop(); }
                 Check(window.IsVisible == visible, "Cancellation changed the prior editor visibility");
-                Check(Field("capturePreview") == null && Directory.GetFiles(folder, "*.png").Length == 1,
+                Check(Field("capturePreview") == null && Directory.GetFiles(folder, "*.png", SearchOption.AllDirectories).Length == 1,
                     "Cancellation saved an image or showed a preview");
                 window.Hide();
             }
@@ -132,15 +132,15 @@ internal static class CapturePreviewTest
             Invoke("Commit", new CroppedBitmap((BitmapSource)Field("bitmap")!, new Int32Rect(0, 0, 20, 20)));
             Await((Task)Invoke("Take", "Screen")!);
             Check(!window.IsVisible, "Capture from visible app reopened editor");
-            Check(Directory.GetFiles(folder, "*.png").Length == 5, "Repeated captures lost files or failed to save previous edits");
+            Check(Directory.GetFiles(folder, "*.png", SearchOption.AllDirectories).Length == 5, "Repeated captures lost files or failed to save previous edits");
             preview = (CapturePreview)Field("capturePreview")!;
             ((Button)preview.FindName("DismissPreview")).RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
             Check(!preview.IsVisible && Field("capturePreview") == null && !window.IsVisible,
                 "Close button must dismiss the preview without opening the editor");
-            Check(Directory.GetFiles(folder, "*.png").Length == 5, "Dismissal changed saved screenshots");
+            Check(Directory.GetFiles(folder, "*.png", SearchOption.AllDirectories).Length == 5, "Dismissal changed saved screenshots");
             window.Quit();
             Check(Field("capturePreview") == null, "Quit left preview running");
-            Check(Directory.GetFiles(folder, "*.png").Length == 5, "Quit duplicated an already saved capture");
+            Check(Directory.GetFiles(folder, "*.png", SearchOption.AllDirectories).Length == 5, "Quit duplicated an already saved capture");
             window = null;
             File.WriteAllText("capture-preview-test-result.txt", "PASS: immediate PNG save, background capture from hidden and visible app, no foreground focus theft, bottom-right placement, light/dark theme on creation and while visible, unchanged screenshot colors, animation settles, three-second timeout, click-to-open editor, close button dismisses without opening editor or affecting saved files, rapid capture replacement, cancellation preserves hidden/visible state, previous edits saved, no duplicate saves, and quit cleanup.");
         }
@@ -148,7 +148,7 @@ internal static class CapturePreviewTest
         finally
         {
             if (window != null) { window.AllowSessionExit(); window.Close(); }
-            if (Directory.Exists(folder)) { foreach (var file in Directory.GetFiles(folder)) File.Delete(file); Directory.Delete(folder); }
+            if (Directory.Exists(folder)) Directory.Delete(folder, true);
         }
     }
 }
