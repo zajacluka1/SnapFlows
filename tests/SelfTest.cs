@@ -70,12 +70,12 @@ internal static partial class SelfTest
             }
             ((CapturePreferences)Field("preferences")!).SaveFolder = folder;
             window.Quit();
-            var files = Directory.GetFiles(folder, "*.png"); Require(files.Length == 1, "Quit must save the edited image once");
+            var files = Directory.GetFiles(folder, "*.png", SearchOption.AllDirectories); Require(files.Length == 1, "Quit must save the edited image once");
             using (var file = File.OpenRead(files[0])) EqualImage(expected, BitmapDecoder.Create(file, BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Frames[0]);
             File.WriteAllText("editable-text-test-result.txt", "PASS: text selection, dragging without ghost pixels, resizing, deletion, undo/redo, crop coordinates, blur ordering, undo image deletion, light/dark layout, and automatic PNG save without selection outline.");
         }
         catch (Exception ex) { File.WriteAllText("editable-text-test-result.txt", ex.ToString()); Environment.ExitCode = 1; }
-        finally { if (Directory.Exists(folder)) { foreach (var file in Directory.GetFiles(folder)) File.Delete(file); Directory.Delete(folder); } }
+        finally { if (Directory.Exists(folder)) Directory.Delete(folder, true); }
     }
 
     public static void TextCheck()
