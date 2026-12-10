@@ -1,7 +1,7 @@
-# Draws the SnapFlow logo from vectors and writes:
-#   snipcanvas.svg  the editable source
-#   snipcanvas.png  1024 px, transparent
-#   snipcanvas.ico  16, 20, 24, 32, 40, 48, 64, 128 and 256 px
+# Draws the SnapFlows logo from vectors and writes:
+#   snapflows.svg  the editable source
+#   snapflows.png  1024 px, transparent
+#   snapflows.ico  16, 20, 24, 32, 40, 48, 64, 128 and 256 px
 # Each icon size is drawn from the vectors rather than scaled down, so small sizes stay crisp.
 #   powershell -NoProfile -ExecutionPolicy Bypass -File assets\build-icons.ps1
 #   powershell -NoProfile -ExecutionPolicy Bypass -File assets\build-icons.ps1 -Preview   # comparison sheet only
@@ -120,7 +120,7 @@ function Write-Svg([string]$path) {
     $t = $d.Tile; $p = $d.Page
     $svg = @"
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <title>SnapFlow</title>
+  <title>SnapFlows</title>
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">$stops</linearGradient>
     <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.27"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -148,7 +148,7 @@ function Draw-WizardLarge($dc) {   # 164 x 314 units
     Draw-Logo $dc 1.0
     $dc.Pop(); $dc.Pop()
     $face = New-Object System.Windows.Media.Typeface 'Segoe UI Semibold'
-    foreach ($line in @(@('SnapFlow', 21, '#FFFFFF', 204), @('Capture. Sort. Find it later.', 10.5, '#B5F8EA', 236))) {
+    foreach ($line in @(@('SnapFlows', 21, '#FFFFFF', 204), @('Capture. Sort. Find it later.', 10.5, '#B5F8EA', 236))) {
         $text = New-Object System.Windows.Media.FormattedText $line[0], ([System.Globalization.CultureInfo]::InvariantCulture), ([System.Windows.FlowDirection]::LeftToRight), $face, $line[1], (Fill $line[2]), 1.0
         $dc.DrawText($text, (New-Object System.Windows.Point ((164 - $text.Width) / 2), $line[3]))
     }
@@ -198,10 +198,10 @@ if ($Preview) {
     return
 }
 
-[System.IO.File]::WriteAllBytes((Join-Path $Out 'snipcanvas.png'), (Png-Bytes (Render 1024)))
-Write-Ico (Join-Path $Out 'snipcanvas.ico') 16, 20, 24, 32, 40, 48, 64, 128, 256
-Write-Svg (Join-Path $Out 'snipcanvas.svg')
-'Wrote snipcanvas.svg, snipcanvas.png and snipcanvas.ico to ' + $Out
+[System.IO.File]::WriteAllBytes((Join-Path $Out 'snapflows.png'), (Png-Bytes (Render 1024)))
+Write-Ico (Join-Path $Out 'snapflows.ico') 16, 20, 24, 32, 40, 48, 64, 128, 256
+Write-Svg (Join-Path $Out 'snapflows.svg')
+'Wrote snapflows.svg, snapflows.png and snapflows.ico to ' + $Out
 if ($Installer) {
     New-Item -ItemType Directory -Force $Installer | Out-Null
     Write-Wizard (Join-Path $Installer 'wizard-large.bmp') 'large' 1

@@ -21,7 +21,7 @@ internal sealed partial class MainWindow
         trayIcon = LoadTrayIcon();
         trayMenu = BuildTrayMenu();
         ApplyTrayTheme();
-        tray = new Forms.NotifyIcon { Text = "SnapFlow · " + preferences.Shortcut.Label, Icon = trayIcon, ContextMenuStrip = trayMenu, Visible = true };
+        tray = new Forms.NotifyIcon { Text = "SnapFlows · " + preferences.Shortcut.Label, Icon = trayIcon, ContextMenuStrip = trayMenu, Visible = true };
         tray.MouseClick += (_, e) => { if (e.Button == Forms.MouseButtons.Left) RestoreFromTray(); };
     }
 
@@ -55,7 +55,7 @@ internal sealed partial class MainWindow
             catch (Exception ex)
             {
                 ShowEditor(); RestoreFromTray();
-                Dialogs.Problem(this, "SnapFlow is still open", "Your screenshot couldn't be saved, so it was kept open to protect your edits. Choose another screenshot folder in Settings, then quit again.", ex.Message);
+                Dialogs.Problem(this, "SnapFlows is still open", "Your screenshot couldn't be saved, so it was kept open to protect your edits. Choose another screenshot folder in Settings, then quit again.", ex.Message);
                 return;
             }
         }
@@ -77,7 +77,7 @@ internal sealed partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is InvalidOperationException)
         {
-            Dialogs.Problem(this, "The startup setting couldn't be changed", "Windows didn't allow SnapFlow to change it.", ex.Message);
+            Dialogs.Problem(this, "The startup setting couldn't be changed", "Windows didn't allow SnapFlows to change it.", ex.Message);
         }
     }
 }
@@ -85,7 +85,7 @@ internal sealed partial class MainWindow
 internal static class StartupSetting
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string ValueName = "SnapFlow";
+    private const string ValueName = "SnapFlows";
     internal static string Command => "\"" + Environment.ProcessPath + "\" --tray";
     internal static bool IsEnabled()
     {

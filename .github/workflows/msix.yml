@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   package:
-    name: Build SnapFlow MSIX
+    name: Build SnapFlows MSIX
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
@@ -72,9 +72,9 @@ jobs:
               $channel = 'store-candidate'
           }
           else {
-              $identityName = 'org.zajacluka1.SnapFlow.CI'
+              $identityName = 'org.zajacluka1.SnapFlows.CI'
               $publisher = 'CN=GitHub Actions CI'
-              $publisherDisplayName = 'SnapFlow CI only'
+              $publisherDisplayName = 'SnapFlows CI only'
               $channel = 'ci-validation-only'
           }
           $manifestPath = 'Packaging/Package.appxmanifest'
@@ -92,9 +92,9 @@ jobs:
           }
           $identityNode.SetAttribute('Name', $identityName)
           $identityNode.SetAttribute('Publisher', $publisher)
-          $displayNameNode.InnerText = 'SnapFlow'
+          $displayNameNode.InnerText = 'SnapFlows'
           $publisherDisplayNameNode.InnerText = $publisherDisplayName
-          $visualElements.SetAttribute('DisplayName', 'SnapFlow')
+          $visualElements.SetAttribute('DisplayName', 'SnapFlows')
           $manifest.Save((Join-Path $PWD $manifestPath))
           "MSIX_CHANNEL=$channel" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           "Package channel: $channel"
@@ -102,7 +102,7 @@ jobs:
       - name: Build MSIX upload package
         shell: pwsh
         run: |
-          msbuild "Packaging/SnapFlow.Package.wapproj" /m /restore /p:Platform=x64 /p:Configuration=Release /p:UapAppxPackageBuildMode=CI /p:AppxBundle=Never /p:AppxPackageSigningEnabled=false /p:GenerateAppInstallerFile=false
+          msbuild "Packaging/SnapFlows.Package.wapproj" /m /restore /p:Platform=x64 /p:Configuration=Release /p:UapAppxPackageBuildMode=CI /p:AppxBundle=Never /p:AppxPackageSigningEnabled=false /p:GenerateAppInstallerFile=false
           if ($LASTEXITCODE -ne 0) { throw 'MSIX packaging failed.' }
 
       - name: Verify MSIX upload output
@@ -117,7 +117,7 @@ jobs:
       - name: Upload MSIX artifact
         uses: actions/upload-artifact@v7
         with:
-          name: snapflow-${{ env.MSIX_CHANNEL }}-${{ github.run_number }}
+          name: snapflows-${{ env.MSIX_CHANNEL }}-${{ github.run_number }}
           path: Packaging/AppPackages/
           if-no-files-found: error
           retention-days: 14

@@ -2,16 +2,16 @@ param([string]$ReleaseFolder = (Join-Path (Split-Path -Parent $PSScriptRoot) 'di
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-$names = @('SnapFlow.exe', 'SnapFlow-Setup.exe', 'SnapFlow-Windows-x64.zip')
+$names = @('SnapFlows.exe', 'SnapFlows-Setup.exe', 'SnapFlows-Windows-x64.zip')
 $lines = @(Get-Content -LiteralPath (Join-Path $ReleaseFolder 'SHA256.txt'))
 if ($lines.Count -ne $names.Count) { throw 'Expected a checksum for each release artifact.' }
 for ($i = 0; $i -lt $names.Count; $i++) {
     $hash = (Get-FileHash -LiteralPath (Join-Path $ReleaseFolder $names[$i]) -Algorithm SHA256).Hash
     if ($lines[$i] -ne "$hash  $($names[$i])") { throw "Incorrect checksum: $($names[$i])" }
 }
-$zip = [IO.Compression.ZipFile]::OpenRead((Join-Path $ReleaseFolder 'SnapFlow-Windows-x64.zip'))
+$zip = [IO.Compression.ZipFile]::OpenRead((Join-Path $ReleaseFolder 'SnapFlows-Windows-x64.zip'))
 try {
-    $expected = @('SnapFlow.exe', 'README.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md', 'licenses/dotnet-LICENSE.txt', 'licenses/dotnet-THIRD-PARTY-NOTICES.txt')
+    $expected = @('SnapFlows.exe', 'README.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md', 'licenses/dotnet-LICENSE.txt', 'licenses/dotnet-THIRD-PARTY-NOTICES.txt')
     $entries = @($zip.Entries | Where-Object { $_.Name } | ForEach-Object { $_.FullName.Replace('\', '/') })
     if (Compare-Object ($expected | Sort-Object) ($entries | Sort-Object)) { throw 'Portable ZIP contents differ from the release file list.' }
     foreach ($name in $expected) {

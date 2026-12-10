@@ -8,7 +8,7 @@ Set-Location -LiteralPath $PSScriptRoot
 
 dotnet build SnipCanvas.csproj -c Release -r win-x64 --self-contained true -p:EnableDiagnostics=true
 if ($LASTEXITCODE -ne 0) { throw 'Diagnostic build failed.' }
-$testExe = Join-Path $PSScriptRoot 'bin/Release/net8.0-windows10.0.19041.0/win-x64/SnapFlow.exe'
+$testExe = Join-Path $PSScriptRoot 'bin/Release/net8.0-windows10.0.19041.0/win-x64/SnapFlows.exe'
 $checkFolder = Join-Path $PSScriptRoot '.checks'
 New-Item -ItemType Directory -Path $checkFolder -Force | Out-Null
 foreach ($check in $Checks) {
@@ -17,6 +17,12 @@ foreach ($check in $Checks) {
         $process.Kill()
         throw "$check timed out. See .checks for details."
     }
-    if ($process.ExitCode -ne 0) { throw "$check failed. See .checks for details." }
+    if ($process.ExitCode -ne 0) {
+        Get-ChildItem -LiteralPath $checkFolder -Filter '*.txt' -File | Sort-Object Name | ForEach-Object {
+            Write-Output ("=== " + $_.Name + " ===")
+            Get-Content -LiteralPath $_.FullName
+        }
+        throw "$check failed. See .checks for details."
+    }
     Write-Output "PASS: $check"
 }

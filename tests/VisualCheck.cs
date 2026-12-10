@@ -96,14 +96,14 @@ internal static partial class SelfTest
 
     public static void VisualCheck()
     {
-        string root = Path.Combine(Path.GetTempPath(), "SnapFlow-visual-" + Guid.NewGuid().ToString("N"));
+        string root = Path.Combine(Path.GetTempPath(), "SnapFlows-visual-" + Guid.NewGuid().ToString("N"));
         string empty = Path.Combine(root, "empty"), fixtures = Path.Combine(root, "shots");
         try
         {
             Directory.CreateDirectory(empty); Directory.CreateDirectory(fixtures);
             for (int i = 0; i < 6; i++)
             {
-                string file = Path.Combine(fixtures, $"SnapFlow-2026-09-2{i}-1{i}1010-000-{new string((char)('a' + i), 32)}.png");
+                string file = Path.Combine(fixtures, $"SnapFlows-2026-09-2{i}-1{i}1010-000-{new string((char)('a' + i), 32)}.png");
                 SavePng(SyntheticScreenshot(1280, 720, i), file);
                 File.SetLastWriteTime(file, DateTime.Now.AddHours(-i * 9).AddMinutes(-i * 7));
             }
@@ -146,7 +146,7 @@ internal static partial class SelfTest
                 window.Width = 1080; window.Height = 760;
                 window.RenderShareMenuPreview("previews/share-" + mode + ".png");
                 window.RenderMenuPreview(window.CaptureMenu, "previews/capture-menu-" + mode + ".png");
-                window.PreviewToast("Saved to SnapFlow");
+                window.PreviewToast("Saved to SnapFlows");
                 Snap(window, "toast-" + mode);
 
                 window.ShowSettings(); Snap(window, "settings-" + mode);
@@ -163,12 +163,12 @@ internal static partial class SelfTest
     /// Usage: --demo [dark|light|system] [editor] [seconds=N]. Preferences are never written unless changed from the UI.</summary>
     public static void Demo(Application app, string[] args)
     {
-        string folder = Path.Combine(Path.GetTempPath(), "SnapFlow-demo");
+        string folder = Path.Combine(Path.GetTempPath(), "SnapFlows-demo");
         if (Directory.Exists(folder)) Directory.Delete(folder, true);
         Directory.CreateDirectory(folder);
         for (int i = 0; i < 6; i++)
         {
-            string file = Path.Combine(folder, $"SnapFlow-2026-09-2{i}-1{i}1010-000-{new string((char)('a' + i), 32)}.png");
+            string file = Path.Combine(folder, $"SnapFlows-2026-09-2{i}-1{i}1010-000-{new string((char)('a' + i), 32)}.png");
             SavePng(SyntheticScreenshot(1280, 720, i), file);
             File.SetLastWriteTime(file, DateTime.Now.AddHours(-i * 9).AddMinutes(-i * 7));
         }
@@ -198,7 +198,7 @@ internal static partial class SelfTest
         if (Array.Exists(args, a => a == "traymenu"))
             Later(() => {
                 var menu = (System.Windows.Forms.ContextMenuStrip)Read(window, "trayMenu")!;
-                string output = args.FirstOrDefault(a => a.StartsWith("out="))?[4..] ?? Path.Combine(Path.GetTempPath(), "SnapFlow-traymenu.png");
+                string output = args.FirstOrDefault(a => a.StartsWith("out="))?[4..] ?? Path.Combine(Path.GetTempPath(), "SnapFlows-traymenu.png");
                 menu.Show(new System.Drawing.Point(200, 200));
                 menu.Update();
                 if (Array.Exists(args, a => a == "live"))
@@ -228,7 +228,7 @@ internal static partial class SelfTest
                 using var desktop = new System.Drawing.Bitmap(stream);
                 var handle = new System.Windows.Interop.WindowInteropHelper(window).Handle;
                 var targets = new System.Collections.Generic.List<WindowTarget> { new(handle, new System.Drawing.Rectangle(320, 216, 1280, 648)) };
-                string output = args.FirstOrDefault(a => a.StartsWith("out="))?[4..] ?? Path.Combine(Path.GetTempPath(), "SnapFlow-overlay");
+                string output = args.FirstOrDefault(a => a.StartsWith("out="))?[4..] ?? Path.Combine(Path.GetTempPath(), "SnapFlows-overlay");
                 const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
                 void Send(System.Windows.Forms.Form form, string handler, System.Windows.Forms.MouseButtons button, int x, int y) =>
                     typeof(System.Windows.Forms.Control).GetMethod(handler, flags)!.Invoke(form, new object[] { new System.Windows.Forms.MouseEventArgs(button, 1, x, y, 0) });

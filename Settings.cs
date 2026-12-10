@@ -12,13 +12,13 @@ internal sealed class CapturePreferences
     public bool AutoCopy { get; set; } = true;
     public bool ShowRecents { get; set; } = true;
     public CaptureHotkey Shortcut { get; set; } = CaptureHotkey.Default;
-    public string SaveFolder { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "SnapFlow");
+    public string SaveFolder { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "SnapFlows");
 }
 
 internal sealed partial class MainWindow
 {
     private readonly CapturePreferences preferences = LoadPreferences();
-    private static string PreferencesPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SnapFlow", "settings.json");
+    private static string PreferencesPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SnapFlows", "settings.json");
     private static CapturePreferences LoadPreferences()
     {
         try {
@@ -39,7 +39,7 @@ internal sealed partial class MainWindow
             File.WriteAllText(temp, JsonSerializer.Serialize(preferences, new JsonSerializerOptions { WriteIndented = true }));
             File.Move(temp, PreferencesPath, true); return true;
         } catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) {
-            Dialogs.Problem(this, "Your settings couldn't be saved", "The change works for now but will be lost when you close SnapFlow.", ex.Message); return false;
+            Dialogs.Problem(this, "Your settings couldn't be saved", "The change works for now but will be lost when you close SnapFlows.", ex.Message); return false;
         }
     }
 
@@ -111,7 +111,7 @@ internal sealed partial class MainWindow
             retry.Margin = new Thickness(0, 0, 8, 0); shortcutControls.Children.Add(retry);
         }
         shortcutControls.Children.Add(Ui.Styled("Button", "Change", ChangeCaptureShortcut, "Choose a different capture shortcut"));
-        Row(capture, "Capture shortcut", active ? "Works in any app, even when SnapFlow is closed to the tray." : "Not available right now. Another app or Windows may be using it.", shortcutControls);
+        Row(capture, "Capture shortcut", active ? "Works in any app, even when SnapFlows is closed to the tray." : "Not available right now. Another app or Windows may be using it.", shortcutControls);
         Row(capture, "Copy to clipboard", "Put every new screenshot on your clipboard so you can paste it straight away.",
             Switch(preferences.AutoCopy, on => {
                 bool before = preferences.AutoCopy; preferences.AutoCopy = on;
@@ -152,13 +152,13 @@ internal sealed partial class MainWindow
 
         var system = Section("Windows");
         var startup = Switch(startupEnabled, on => { SetStartup(on); return startupEnabled; }, "Start with Windows");
-        if (!startupReadable) { startup.IsEnabled = false; startup.ToolTip = "Windows didn't allow SnapFlow to read the startup setting."; }
+        if (!startupReadable) { startup.IsEnabled = false; startup.ToolTip = "Windows didn't allow SnapFlows to read the startup setting."; }
         Row(system, "Start with Windows", "Open quietly in the system tray when you sign in.", startup);
-        Row(system, "Quit SnapFlow", "Closing the window keeps SnapFlow in the tray so your shortcut keeps working. Quit to exit completely.",
-            Ui.Styled("Button", Ui.IconLabel("power", "Quit", out _, 16), Quit, "Save any edits and exit SnapFlow", "Quit SnapFlow"));
+        Row(system, "Quit SnapFlows", "Closing the window keeps SnapFlows in the tray so your shortcut keeps working. Quit to exit completely.",
+            Ui.Styled("Button", Ui.IconLabel("power", "Quit", out _, 16), Quit, "Save any edits and exit SnapFlows", "Quit SnapFlows"));
 
         var version = typeof(MainWindow).Assembly.GetName().Version;
-        var about = Ui.Text($"SnapFlow {version?.Major}.{version?.Minor}.{version?.Build}  ·  Screenshots are captured and edited on this computer. Nothing is uploaded.", 12, "Subtle", wrap: true);
+        var about = Ui.Text($"SnapFlows {version?.Major}.{version?.Minor}.{version?.Build}  ·  Screenshots are captured and edited on this computer. Nothing is uploaded.", 12, "Subtle", wrap: true);
         about.Margin = new Thickness(6, 28, 6, 0); about.TextAlignment = TextAlignment.Center; column.Children.Add(about);
         Content = page;
     }

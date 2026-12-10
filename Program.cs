@@ -18,7 +18,7 @@ internal static class Program
     [STAThread] public static void Main(string[] args)
     {
         var app = new Application();
-        app.DispatcherUnhandledException += (_, e) => { MessageBox.Show("SnapFlow could not complete that action.\n\nDetails: " + e.Exception.Message, "SnapFlow"); e.Handled = true; };
+        app.DispatcherUnhandledException += (_, e) => { MessageBox.Show("SnapFlows could not complete that action.\n\nDetails: " + e.Exception.Message, "SnapFlows"); e.Handled = true; };
 #if SNIPCANVAS_DIAGNOSTICS
         if (Array.Exists(args, a => a == "--self-test")) { SelfTest.Run(); return; }
         if (Array.Exists(args, a => a == "--visual-check")) { SelfTest.VisualCheck(); return; }
@@ -205,7 +205,7 @@ internal sealed partial class MainWindow : Window
         DateTime capturedAt = DateTime.Now;
         string datedFolder = System.IO.Path.Combine(folder, capturedAt.ToString("yyyy"), capturedAt.ToString("MM"), capturedAt.ToString("dd"));
         Directory.CreateDirectory(datedFolder);
-        string path = System.IO.Path.Combine(datedFolder, "SnapFlow-" + capturedAt.ToString("yyyy-MM-dd-HHmmss-fff") + "-" + Guid.NewGuid().ToString("N") + ".png");
+        string path = System.IO.Path.Combine(datedFolder, "SnapFlows-" + capturedAt.ToString("yyyy-MM-dd-HHmmss-fff") + "-" + Guid.NewGuid().ToString("N") + ".png");
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(image));
         using (var file = new FileStream(path, FileMode.CreateNew, FileAccess.Write)) encoder.Save(file);
