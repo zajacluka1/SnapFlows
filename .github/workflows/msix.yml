@@ -29,7 +29,7 @@ jobs:
 
       - name: Generate branded artwork and run Windows smoke tests
         shell: pwsh
-        run: ./check.ps1 -Checks self-test
+        run: ./check.ps1 -SelfContained -Checks self-test
 
       - name: Apply and verify registered Microsoft Store identity
         shell: pwsh
@@ -38,7 +38,7 @@ jobs:
       - name: Build MSIX upload package
         shell: pwsh
         run: |
-          msbuild "Packaging/SnapFlows.Package.wapproj" /m /restore /p:Platform=x64 /p:Configuration=Release /p:UapAppxPackageBuildMode=CI /p:AppxBundle=Never /p:AppxPackageSigningEnabled=false /p:GenerateAppInstallerFile=false
+          msbuild "Packaging/SnapFlows.Package.wapproj" /m /restore /p:Platform=x64 /p:Configuration=Release /p:SelfContained=true /p:UapAppxPackageBuildMode=CI /p:AppxBundle=Never /p:AppxPackageSigningEnabled=false /p:GenerateAppInstallerFile=false
           if ($LASTEXITCODE -ne 0) { throw 'MSIX packaging failed.' }
 
       - name: Verify MSIX upload output
