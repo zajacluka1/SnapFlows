@@ -55,7 +55,7 @@ internal sealed partial class MainWindow : Window
     private readonly Dictionary<string, RadioButton> toolButtons = new();
     private BitmapSource? bitmap;
     private string tool = "Arrow";
-    private Color annotationColor = Colors.OrangeRed;
+    private Color annotationColor = Color.FromRgb(18, 169, 149);
     private Point? start;
     private Shape? preview;
     private Shape? previewOutline;
