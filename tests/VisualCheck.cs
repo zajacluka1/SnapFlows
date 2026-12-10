@@ -103,7 +103,9 @@ internal static partial class SelfTest
             Directory.CreateDirectory(empty); Directory.CreateDirectory(fixtures);
             for (int i = 0; i < 6; i++)
             {
-                string file = Path.Combine(fixtures, $"SnapFlows-2026-09-2{i}-1{i}1010-000-{new string((char)('a' + i), 32)}.png");
+                string dateFolder = Path.Combine(fixtures, "2026", "09", (20 + i).ToString("00"));
+                Directory.CreateDirectory(dateFolder);
+                string file = Path.Combine(dateFolder, $"SnapFlows-2026-09-2{i}-1{i}1010-000-{new string((char)(97 + i), 32)}.png");
                 SavePng(SyntheticScreenshot(1280, 720, i), file);
                 File.SetLastWriteTime(file, DateTime.Now.AddHours(-i * 9).AddMinutes(-i * 7));
             }
