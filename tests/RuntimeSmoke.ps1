@@ -98,10 +98,11 @@ try {
     }
 
     $homeNames = @(Get-AccessibleNames $windowHandle)
-    $newScreenshot = Find-AccessibleButton $windowHandle 'New screenshot'
+    $captureAction = Find-AccessibleButton $windowHandle 'Capture an area'
+    if ($null -eq $captureAction) { $captureAction = Find-AccessibleButton $windowHandle 'Capture full screen' }
     $settings = Find-AccessibleButton $windowHandle 'Settings'
-    if ($null -eq $newScreenshot) {
-        throw "The home screen does not expose the enabled 'New screenshot' action. UI names: $($homeNames -join ' | ')"
+    if ($null -eq $captureAction) {
+        throw "The home screen does not expose an enabled capture action. UI names: $($homeNames -join ' | ')"
     }
     if ($null -eq $settings) {
         throw "The home screen does not expose the enabled 'Settings' action. UI names: $($homeNames -join ' | ')"
@@ -118,7 +119,7 @@ try {
 
     $backInvokePattern = $back.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
     $backInvokePattern.Invoke()
-    $homeNames = @(Wait-ForAccessibleName $windowHandle 'New screenshot')
+    $homeNames = @(Wait-ForAccessibleName $windowHandle 'Capture an area')
     $process.Refresh()
     if ($process.HasExited) {
         throw 'The application exited after navigating between Home and Settings.'
@@ -128,7 +129,7 @@ try {
         'PASS: published self-contained EXE started and remained running.'
         "Application: $resolvedExe"
         "Main window: $ExpectedTitle"
-        'PASS: Home exposes enabled New screenshot and Settings actions.'
+        "PASS: Home exposes an enabled capture action ('$($captureAction.Current.Name)') and Settings."
         'PASS: Settings opens and exposes Screenshot folder and Theme.'
         'PASS: Back returns to Home without terminating the application.'
         "Home accessibility names: $($homeNames -join ' | ')"
