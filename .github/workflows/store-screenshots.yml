@@ -1,0 +1,81 @@
+name: Store screenshots
+
+on:
+  push:
+    paths:
+      - '.github/workflows/store-screenshots.yml'
+      - 'tests/BuildStoreScreenshots.ps1'
+      - 'tests/VisualCheck.cs'
+      - 'check.ps1'
+      - 'SnipCanvas.csproj'
+      - 'Interface.cs'
+      - 'Program.cs'
+      - 'Settings.cs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-store-screenshots:
+    name: Render and publish four SnapFlows Store screenshots
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: true
+
+      - name: Install .NET 8 SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build app and render real WPF scenes with synthetic sample content
+        shell: pwsh
+        run: ./check.ps1 -SelfContained
+
+      - name: Compose Microsoft Store listing PNGs
+        shell: pwsh
+        run: ./tests/BuildStoreScreenshots.ps1 -ProductName 'SnapFlows'
+
+      - name: Verify image dimensions and count
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $files = @(Get-ChildItem -LiteralPath 'StoreScreenshots' -Filter '*.png' -File)
+          if ($files.Count -ne 4) { throw "Expected 4 PNG screenshots, found $($files.Count)." }
+          foreach ($file in $files) {
+              $image = [System.Drawing.Image]::FromFile($file.FullName)
+              try {
+                  if ($image.Width -lt 1366 -or $image.Height -lt 768) {
+                      throw "Screenshot is below Microsoft Store desktop minimum: $($file.Name) ($($image.Width)x$($image.Height))."
+                  }
+                  if ($file.Length -gt 50MB) { throw "Screenshot exceeds 50 MB: $($file.Name)." }
+                  Write-Output ("PASS: {0} — {1}x{2}, {3:N0} bytes" -f $file.Name, $image.Width, $image.Height, $file.Length)
+              }
+              finally { $image.Dispose() }
+          }
+
+      - name: Upload screenshots as a workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: SnapFlows-store-screenshots-${{ github.run_number }}
+          path: StoreScreenshots/*.png
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Commit generated PNGs to this repository
+        shell: pwsh
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add StoreScreenshots/*.png
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) {
+              Write-Output 'Store screenshots are already up to date; no commit is needed.'
+              exit 0
+          }
+          git commit -m 'Add Microsoft Store listing screenshots'
+          git push origin "HEAD:${{ github.ref_name }}"
