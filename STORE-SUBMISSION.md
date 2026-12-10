@@ -42,19 +42,19 @@ A screenshot chosen by the user may show personal or business information. SnapF
 
 **Website:** Leave blank unless a public SnapFlows website is available.
 
-**Support contact:** Enter a monitored support email address or public support URL. Required action: replace this instruction with the real support contact before submission. Do not send a placeholder.
+**Support contact:** This field is optional for a non-Xbox Windows app but recommended. If available, enter a monitored support email address or public support URL. Do not submit a placeholder. Microsoft does not provide app-specific support to customers.
 
 ### Product declarations
 
 | Declaration | Recommended setting | Why |
 |---|---|---|
-| Purchases outside Microsoft Store commerce | No / unchecked | SnapFlows has no purchases or in-app commerce. |
+| Purchases outside Microsoft Store commerce | Yes / checked | SnapFlows has no purchases and does not use Microsoft Store commerce; Microsoft instructs apps that do not use Microsoft Commerce to check this declaration. |
 | Tested to meet accessibility guidelines | No / unchecked for this release | Automated UI checks are available, but full assistive-technology validation has not been completed. |
 | Pen and ink input | No / unchecked | No dedicated Windows Ink interaction is advertised. |
 | Generative AI features | No / unchecked | No AI generation feature is present. |
 | Game-only declarations | Not applicable | SnapFlows is a productivity-oriented screenshot utility. |
 
-For alternate-drive and Windows backup declarations, keep the Partner Center defaults unless the portal or actual package settings require a change. Do not make a declaration that has not been tested.
+Keep both default-on declarations checked: customers can install to alternate or removable drives, and Windows can include app data in automatic OneDrive backups. These are Partner Center defaults; uncheck them only if you deliberately want to restrict those behaviors.
 
 ### System requirements
 
@@ -116,11 +116,10 @@ Do not add pricing, promotional claims or unrelated app names.
 
 | Field | Value |
 |---|---|
-| Short title | SnapFlows |
-| Sort title | SnapFlows |
+| Short title | Leave blank; this is not an Xbox listing. |
+| Sort title | Leave blank unless you need an alternate spelling for search. |
 | Voice title | Leave blank; this is not an Xbox listing. |
 | Additional system requirements | Leave blank. |
-| Developed by | PPV_L |
 | Additional license terms | Leave blank; the MIT license and third-party notices are included in the package. |
 
 **Copyright and trademark text:**
@@ -211,7 +210,7 @@ Partner Center notifies the account owner automatically. Add Developer or Manage
 - [ ] Verify the x64 architecture, Windows.Desktop target and package version.
 - [ ] Upload four real desktop PNG screenshots with captions.
 - [ ] Enter the privacy policy in PRIVACY-POLICY.md directly, or publish it at a public URL.
-- [ ] Replace the support-contact instruction with a real, monitored support address.
+- [ ] Consider adding a real, monitored support email or public support URL (recommended, but optional for a non-Xbox Windows app).
 - [ ] Complete the IARC rating questionnaire truthfully.
 - [ ] Preview the listing and verify that the date-folder workflow is represented accurately.
 - [ ] Keep publication on hold until you are ready to release.
