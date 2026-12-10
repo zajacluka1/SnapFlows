@@ -159,7 +159,7 @@ Trailers and optional promotional artwork can be omitted from the first listing 
 
 For the first release, recommended: **Don't publish this submission until I select Publish now**. This gives you a manual release gate after certification. Review the certification report and public listing preview, then select Publish now when prepared.
 
-If SnapFlows should become available automatically as soon as certification passes, choose the automatic publishing option instead and verify the Pricing and availability schedule.
+If SnapFlows should become available automatically as soon as certification passes, choose the automatic publishing option instead and verify the Pricing and availability schedule. To set a planned release date, choose Start publishing this submission on and specify a date and time at least 24 hours in the future; certification or publishing delays may make actual availability later.
 
 ### Notes for certification
 
