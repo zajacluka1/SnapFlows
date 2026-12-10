@@ -17,6 +17,12 @@ foreach ($check in $Checks) {
         $process.Kill()
         throw "$check timed out. See .checks for details."
     }
-    if ($process.ExitCode -ne 0) { throw "$check failed. See .checks for details." }
+    if ($process.ExitCode -ne 0) {
+        Get-ChildItem -LiteralPath $checkFolder -Filter '*.txt' -File | Sort-Object Name | ForEach-Object {
+            Write-Output ("=== " + $_.Name + " ===")
+            Get-Content -LiteralPath $_.FullName
+        }
+        throw "$check failed. See .checks for details."
+    }
     Write-Output "PASS: $check"
 }
