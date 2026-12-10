@@ -35,8 +35,25 @@ try {
             }
             throw "$check failed. See .checks for details."
         }
-        [void]$results.Add("PASS: $check")
-        Write-Output "PASS: $check"
+        if ($check -eq 'window-check') {
+            $windowResult = Get-Content -LiteralPath (Join-Path $checkFolder 'window-test-result.txt') -Raw
+            if ($windowResult -match 'SKIP: Windows Graphics Capture') {
+                [void]$results.Add("SKIP: $check (Windows Graphics Capture unavailable on this runner)")
+                Write-Output "SKIP: $check (Windows Graphics Capture unavailable on this runner)"
+            }
+            elseif ($windowResult -match 'SKIP: the hosted desktop') {
+                [void]$results.Add("PASS WITH SKIP: $check (desktop pixel probe unavailable; window-capture assertions passed)")
+                Write-Output "PASS WITH SKIP: $check (desktop pixel probe unavailable; window-capture assertions passed)"
+            }
+            else {
+                [void]$results.Add("PASS: $check")
+                Write-Output "PASS: $check"
+            }
+        }
+        else {
+            [void]$results.Add("PASS: $check")
+            Write-Output "PASS: $check"
+        }
     }
 }
 finally {
