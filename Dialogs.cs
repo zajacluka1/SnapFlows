@@ -10,7 +10,7 @@ namespace SnipCanvas;
 internal static class Dialogs
 {
     private static ImageSource? appIcon;
-    internal static ImageSource AppIcon => appIcon ??= BitmapFrame.Create(new Uri("pack://application:,,,/assets/snipcanvas.ico"));
+    internal static ImageSource AppIcon => appIcon ??= BitmapFrame.Create(new Uri("pack://application:,,,/assets/snapflows.ico"));
 
     internal static Window Create(Window? owner, string title, double width)
     {

@@ -111,7 +111,7 @@ internal sealed partial class MainWindow
 
         var brand = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         var logoSource = new BitmapImage();
-        logoSource.BeginInit(); logoSource.UriSource = new Uri("pack://application:,,,/assets/snipcanvas.png"); logoSource.DecodePixelWidth = 96; logoSource.EndInit(); logoSource.Freeze();
+        logoSource.BeginInit(); logoSource.UriSource = new Uri("pack://application:,,,/assets/snapflows.png"); logoSource.DecodePixelWidth = 96; logoSource.EndInit(); logoSource.Freeze();
         var logo = new Image { Width = 28, Height = 28, Margin = new Thickness(0, 0, 10, 0), Source = logoSource, Stretch = Stretch.Uniform };
         RenderOptions.SetBitmapScalingMode(logo, BitmapScalingMode.HighQuality);
         brand.Children.Add(logo);
