@@ -8,9 +8,10 @@ Built with C#, WPF, and .NET 8. Tested on Windows 11; Windows 10 version 2004 or
 
 ## Get started
 
-On Windows, install the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), then run from the repository root:
+On Windows, install the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), then generate the branded app icons and run from the repository root:
 
 ```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File assets\\build-icons.ps1
 dotnet run -c Release
 ```
 
