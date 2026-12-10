@@ -11,7 +11,7 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -19,10 +19,10 @@ jobs:
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
         with:
           dotnet-version: '8.0.x'
-      - name: Build and smoke check
+      - name: Build and run the full Windows regression suite
         shell: pwsh
-        run: ./check.ps1 -SelfContained -Checks self-test
-      - name: Verify shipping build
+        run: ./check.ps1 -SelfContained
+      - name: Publish the production self-contained app
         shell: pwsh
         run: |
           dotnet publish SnipCanvas.csproj -c Release -r win-x64 --self-contained true -p:EnableDiagnostics=false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o dist
@@ -30,3 +30,18 @@ jobs:
           foreach ($file in @('SnapFlows.exe', 'LICENSE', 'THIRD-PARTY-NOTICES.md', 'licenses/dotnet-LICENSE.txt', 'licenses/dotnet-THIRD-PARTY-NOTICES.txt')) {
             if (!(Test-Path -LiteralPath (Join-Path dist $file))) { throw "Missing release file: $file" }
           }
+      - name: Launch the production app and test Home / Settings navigation
+        shell: powershell
+        env:
+          APP_NAME: ${{ github.event.repository.name }}
+        run: |
+          $exe = Join-Path 'dist' "$env:APP_NAME.exe"
+          & ./tests/RuntimeSmoke.ps1 -ExecutablePath $exe -ExpectedTitle $env:APP_NAME
+      - name: Upload Windows test evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ github.event.repository.name }}-windows-test-evidence-${{ github.run_number }}
+          path: .checks/
+          if-no-files-found: warn
+          retention-days: 14
