@@ -126,7 +126,7 @@ Do not add pricing, promotional claims or unrelated app names.
 
 > Copyright © 2026 SnipCanvas contributors. SnapFlows source code and original artwork are licensed under the MIT License.
 
-The Developed by field should use the publisher display name in the manifest.
+The publisher display name shown in the package identity is PPV_L.
 
 ### Desktop screenshots
 
