@@ -11,7 +11,7 @@ Built with C#, WPF, and .NET 8. Tested on Windows 11; Windows 10 version 2004 or
 On Windows, install the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), then generate the branded app icons and run from the repository root:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File assets\\build-icons.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File assets\build-icons.ps1
 dotnet run -c Release
 ```
 
@@ -104,7 +104,7 @@ Built and tested on Windows 11 x64. Windows 10 version 2004 or later is supporte
 
 ## Build and verify
 
-Building requires the .NET 8 SDK. The runtime version is pinned in `SnapFlow.csproj`; review it for security updates before each release.
+Building requires the .NET 8 SDK. The runtime version is pinned in `SnipCanvas.csproj`; review it for security updates before each release.
 
 Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\check.ps1` to run the existing diagnostics on an interactive Windows desktop. To package a release, install Inno Setup 6, quit any copy running from this checkout, and run `powershell -NoProfile -ExecutionPolicy Bypass -File .\release.ps1`. It verifies the app, publishes a self-contained Windows x64 executable without test code, and builds the installer and portable ZIP with license notices. New output replaces `dist` only after packaging succeeds; test results are in `dist/RELEASE-CHECK.md`. See [RELEASING.md](RELEASING.md) for the publication checklist.
 
