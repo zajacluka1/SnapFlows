@@ -210,3 +210,11 @@ if ($Installer) {
     Write-Wizard (Join-Path $Installer 'wizard-small-2x.bmp') 'small' 2
     'Wrote installer wizard images to ' + $Installer
 }
+
+# Windows Application Packaging Project (MSIX) assets. These are generated, not committed.
+$packageImages = Join-Path (Split-Path -Parent $PSScriptRoot) 'Packaging/Images'
+New-Item -ItemType Directory -Force $packageImages | Out-Null
+foreach ($asset in @(@('StoreLogo.png', 50), @('Square44x44Logo.png', 44), @('Square150x150Logo.png', 150))) {
+    [System.IO.File]::WriteAllBytes((Join-Path $packageImages $asset[0]), (Png-Bytes (Render $asset[1])))
+}
+'Wrote MSIX logo assets to ' + $packageImages
