@@ -35,7 +35,7 @@ function Get-AccessibleNames([IntPtr]$WindowHandle) {
             # A control can be recreated while WPF updates its visual tree.
         }
     }
-    return ,$names.ToArray()
+    return $names.ToArray()
 }
 
 function Find-AccessibleButton([IntPtr]$WindowHandle, [string]$Name) {
@@ -107,7 +107,8 @@ try {
         throw "The home screen does not expose the enabled 'Settings' action. UI names: $($homeNames -join ' | ')"
     }
 
-    $settings.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    $settingsInvokePattern = $settings.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
+    $settingsInvokePattern.Invoke()
     $settingsNames = @(Wait-ForAccessibleName $windowHandle 'Screenshot folder')
     $settingsNames = @(Wait-ForAccessibleName $windowHandle 'Theme')
     $back = Find-AccessibleButton $windowHandle 'Back'
@@ -115,7 +116,8 @@ try {
         throw "The settings screen does not expose the enabled 'Back' action. UI names: $($settingsNames -join ' | ')"
     }
 
-    $back.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    $backInvokePattern = $back.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
+    $backInvokePattern.Invoke()
     $homeNames = @(Wait-ForAccessibleName $windowHandle 'New screenshot')
     $process.Refresh()
     if ($process.HasExited) {
