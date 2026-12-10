@@ -15,7 +15,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File assets\build-icons.ps1
 dotnet run -c Release
 ```
 
-Branded release packages have not been published yet. To build a local Windows x64 installer and portable ZIP, use the Windows build environment and run `./release.ps1` (requires the .NET 8 SDK and Inno Setup 6). This branch does not yet include an MSIX package for Microsoft Store submission. See [QUICKSTART.md](QUICKSTART.md) for the user guide and [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.
+Branded release packages have not been published yet. To build a local Windows x64 installer and portable ZIP, use the Windows build environment and run `./release.ps1` (requires the .NET 8 SDK and Inno Setup 6). A Microsoft Store MSIX workflow is included; see [MSIX.md](MSIX.md) for the Partner Center identity required to create a Store-submission package. See [QUICKSTART.md](QUICKSTART.md) for the user guide and [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.
 
 New installations save to **Pictures\SnapFlow**. No screenshots, preferences, or personal data are included in the source or release packages.
 
