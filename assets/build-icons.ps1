@@ -1,4 +1,4 @@
-# Draws the SnipCanvas logo from vectors and writes:
+# Draws the SnapFlow logo from vectors and writes:
 #   snipcanvas.svg  the editable source
 #   snipcanvas.png  1024 px, transparent
 #   snipcanvas.ico  16, 20, 24, 32, 40, 48, 64, 128 and 256 px
@@ -14,12 +14,12 @@ Add-Type -AssemblyName PresentationCore, WindowsBase
 # hand-drawn arrow in the same orange as the app's default annotation color.
 $Design = @{
     Tile      = @(10, 10, 236, 236); TileRadius = 58
-    TileStops = @(@('#8F7FFF', 0.0), @('#5F50F0', 0.5), @('#3A2FC2', 1.0))
-    Page      = @(70, 70, 116, 116); PageRadius = 24; PageShadow = 8; PageTilt = -5.5; PagePivot = @(128, 128)
+    TileStops = @(@('#42D9C1', 0.0), @('#12A995', 0.5), @('#087265', 1.0))
+    Page      = @(70, 70, 116, 116); PageRadius = 24; PageShadow = 8; PageTilt = -5; PagePivot = @(128, 128)
     Corners   = @('M48,92 L48,56 L84,56', 'M172,56 L208,56 L208,92', 'M48,164 L48,200 L84,200', 'M172,200 L208,200 L208,164')
-    CornerInk = '#D9D4FF'; CornerWidth = 16
-    Arrow     = 'M94,166 C102,128 128,108 162,104 M136,86 L162,104 L142,130'
-    ArrowInk  = '#FF5B2E'; ArrowWidth = 21
+    CornerInk = '#D5FFF6'; CornerWidth = 16
+    Arrow     = 'M88,128 C88,94 113,72 145,72 C176,72 194,94 194,124 M168,103 L194,128 L218,103'
+    ArrowInk  = '#087E70'; ArrowWidth = 13
 }
 
 function Col([string]$hex, [int]$alpha = 255) {
@@ -120,7 +120,7 @@ function Write-Svg([string]$path) {
     $t = $d.Tile; $p = $d.Page
     $svg = @"
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <title>SnipCanvas</title>
+  <title>SnapFlow</title>
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">$stops</linearGradient>
     <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.27"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -140,15 +140,15 @@ function Write-Svg([string]$path) {
 
 # ---- Installer artwork (Inno Setup wizard): a large side panel and a small header image, each at 1x and 2x ------
 function Draw-WizardLarge($dc) {   # 164 x 314 units
-    $dc.DrawRectangle((Gradient 0.35 1 @(@('#2E2696', 0.0), @('#1A1468', 0.55), @('#0E0A3A', 1.0))), $null, (New-Object System.Windows.Rect 0, 0, 164, 314))
-    $glow = New-Object System.Windows.Media.RadialGradientBrush (Col '#7B6BFF' 120), (Col '#7B6BFF' 0)
+    $dc.DrawRectangle((Gradient 0.35 1 @(@('#124B45', 0.0), @('#0B3B36', 0.55), @('#052925', 1.0))), $null, (New-Object System.Windows.Rect 0, 0, 164, 314))
+    $glow = New-Object System.Windows.Media.RadialGradientBrush (Col '#42D9C1' 120), (Col '#42D9C1' 0)
     $dc.DrawEllipse($glow, $null, (New-Object System.Windows.Point 82, 112), 120, 120)
     $dc.PushTransform((New-Object System.Windows.Media.TranslateTransform 26, 56))
     $dc.PushTransform((New-Object System.Windows.Media.ScaleTransform (112 / 256.0), (112 / 256.0)))
     Draw-Logo $dc 1.0
     $dc.Pop(); $dc.Pop()
     $face = New-Object System.Windows.Media.Typeface 'Segoe UI Semibold'
-    foreach ($line in @(@('SnipCanvas', 21, '#FFFFFF', 204), @('Capture. Mark up. Share.', 10.5, '#B9B2FF', 236))) {
+    foreach ($line in @(@('SnapFlow', 21, '#FFFFFF', 204), @('Capture. Sort. Find it later.', 10.5, '#B5F8EA', 236))) {
         $text = New-Object System.Windows.Media.FormattedText $line[0], ([System.Globalization.CultureInfo]::InvariantCulture), ([System.Windows.FlowDirection]::LeftToRight), $face, $line[1], (Fill $line[2]), 1.0
         $dc.DrawText($text, (New-Object System.Windows.Point ((164 - $text.Width) / 2), $line[3]))
     }
@@ -210,3 +210,11 @@ if ($Installer) {
     Write-Wizard (Join-Path $Installer 'wizard-small-2x.bmp') 'small' 2
     'Wrote installer wizard images to ' + $Installer
 }
+
+# Windows Application Packaging Project (MSIX) assets. These are generated, not committed.
+$packageImages = Join-Path (Split-Path -Parent $PSScriptRoot) 'Packaging/Images'
+New-Item -ItemType Directory -Force $packageImages | Out-Null
+foreach ($asset in @(@('StoreLogo.png', 50), @('Square44x44Logo.png', 44), @('Square150x150Logo.png', 150))) {
+    [System.IO.File]::WriteAllBytes((Join-Path $packageImages $asset[0]), (Png-Bytes (Render $asset[1])))
+}
+'Wrote MSIX logo assets to ' + $packageImages

@@ -80,9 +80,9 @@ internal sealed partial class MainWindow
 #endif
     internal static string WriteShareImage(BitmapSource image)
     {
-        string folder = Path.Combine(Path.GetTempPath(), "SnipCanvas", "SharedImages");
+        string folder = Path.Combine(Path.GetTempPath(), "SnapFlow", "SharedImages");
         Directory.CreateDirectory(folder);
-        string path = Path.Combine(folder, "SnipCanvas-" + Guid.NewGuid().ToString("N") + ".png");
+        string path = Path.Combine(folder, "SnapFlow-" + Guid.NewGuid().ToString("N") + ".png");
         var encoder = new PngBitmapEncoder(); encoder.Frames.Add(BitmapFrame.Create(image));
         using var stream = File.Create(path); encoder.Save(stream); return path;
     }
@@ -164,7 +164,7 @@ internal sealed partial class MainWindow
         {
             var file = shareFile;
             if (file == null) { args.Request.FailWithDisplayText("Capture an image, then choose Share again."); return; }
-            args.Request.Data.Properties.Title = "SnipCanvas screenshot";
+            args.Request.Data.Properties.Title = "SnapFlow screenshot";
             args.Request.Data.RequestedOperation = DataPackageOperation.Copy;
             args.Request.Data.SetStorageItems(new[] { file }, true);
             args.Request.Data.SetBitmap(RandomAccessStreamReference.CreateFromFile(file));

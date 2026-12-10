@@ -1,4 +1,4 @@
-# SnipCanvas icon
+# SnapFlow icon
 
 The logo is drawn as vectors, not generated as a picture, so it stays sharp at every size and can be edited.
 
@@ -18,12 +18,4 @@ Add `-Preview` to write a comparison sheet (`logo-preview.png`) of the sizes on 
 
 ## The idea
 
-The name is two things, and the mark shows both:
-
-- **Snip:** four capture corners frame the picture, like the selection you drag before a capture.
-- **Canvas:** a white page, tilted like a snipped photo, is the surface you mark up.
-- **The mark:** a hand-drawn curved arrow in orange, the same color SnipCanvas uses for annotations by default.
-
-The violet-to-indigo tile matches the app's accent color. There is no lettering, so the mark still reads at 16 px, and the orange arrow is the one thing that stands out on both light and dark taskbars.
-
-The source artwork and generated icons are covered by the repository's MIT license.
+A teal looping arrow moves through a screenshot frame to communicate continuous organisation. Emerald accents and rounded forms distinguish SnapFlow from capture-speed and annotation-focused tools.

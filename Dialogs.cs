@@ -31,7 +31,7 @@ internal static class Dialogs
     /// <summary>Tells the user something went wrong, in plain language, with the technical reason underneath.</summary>
     internal static void Problem(Window? owner, string title, string message, string? details = null)
     {
-        var dialog = Create(owner, "SnipCanvas", 460);
+        var dialog = Create(owner, "SnapFlow", 460);
         var layout = new Grid { Margin = new Thickness(24) };
         layout.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         layout.ColumnDefinitions.Add(new ColumnDefinition());

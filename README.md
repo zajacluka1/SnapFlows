@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/snipcanvas.png" alt="SnipCanvas logo" width="112"></p>
+<p align="center"><img src="assets/snipcanvas.png" alt="SnapFlow logo" width="112"></p>
 
-# SnipCanvas
+# SnapFlow
 
 An open-source screenshot app for Windows x64 that captures and edits locally. No account, server, or automatic uploads. Source and original artwork are [MIT licensed](LICENSE).
 
@@ -8,23 +8,24 @@ Built with C#, WPF, and .NET 8. Tested on Windows 11; Windows 10 version 2004 or
 
 ## Get started
 
-On Windows, install the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), then run from the repository root:
+On Windows, install the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), then generate the branded app icons and run from the repository root:
 
 ```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File assets\build-icons.ps1
 dotnet run -c Release
 ```
 
-For packaged downloads, use [SnipCanvas v1.0.0](https://github.com/gruzker/SnipCanvas/releases/tag/v1.0.0). Choose [`SnipCanvas-Setup.exe`](https://github.com/gruzker/SnipCanvas/releases/download/v1.0.0/SnipCanvas-Setup.exe) to install, or extract [`SnipCanvas-Windows-x64.zip`](https://github.com/gruzker/SnipCanvas/releases/download/v1.0.0/SnipCanvas-Windows-x64.zip) for portable use. Build artifacts are not committed to this repository. See [QUICKSTART.md](QUICKSTART.md) for the user guide and [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.
+Branded release packages have not been published yet. To build a local Windows x64 installer and portable ZIP, use the Windows build environment and run `./release.ps1` (requires the .NET 8 SDK and Inno Setup 6). A Microsoft Store MSIX workflow is included; see [MSIX.md](MSIX.md) for the Partner Center identity required to create a Store-submission package. See [QUICKSTART.md](QUICKSTART.md) for the user guide and [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.
 
-New installations save to **Pictures\SnipCanvas**. No screenshots, preferences, or personal data are included in the source or release packages.
+New installations save to **Pictures\SnapFlow**. No screenshots, preferences, or personal data are included in the source or release packages.
 
 Capture an area, a window, or your main screen. Add arrows, boxes and text, blur an area, or crop your screenshot. Then copy it, share it, or save it as a PNG.
 
-Every new screenshot saves immediately in the background. A small preview appears at the bottom right for three seconds without taking focus. Click it to open the screenshot in the editor, or keep working and let it disappear. Hovering over the preview pauses its countdown. You can also open the latest screenshot from the tray icon, or reopen any earlier one from **Recent screenshots** on the home screen. By default, screenshots are copied to the clipboard; automatic copying can be changed in Settings. Press Ctrl+V to paste. After editing, click **Copy** or press Ctrl+C to copy the updated version. Canceling a capture leaves the clipboard unchanged and does not reopen a hidden app.
+Every new screenshot saves immediately into a date-based folder under your chosen screenshot root. A small preview appears at the bottom right for three seconds without taking focus. Click it to open the screenshot in the editor, or keep working and let it disappear. Hovering over the preview pauses its countdown. You can also open the latest screenshot from the tray icon, or reopen any earlier one from **Recent screenshots** on the home screen. By default, screenshots are copied to the clipboard; automatic copying can be changed in Settings. Press Ctrl+V to paste. After editing, click **Copy** or press Ctrl+C to copy the updated version. Canceling a capture leaves the clipboard unchanged and does not reopen a hidden app.
 
-SnipCanvas captures and edits locally, with no SnipCanvas account or automatic uploads. Each capture saves as a PNG in your configured screenshot folder. Starting a new capture automatically saves any unsaved edits to the previous screenshot. Each automatic save gets a unique filename. Screenshots already saved with no further edits are not saved again. Save PNG saves directly to that same configured folder; sharing creates a temporary PNG on your computer.
+SnapFlow captures and edits locally, with no SnapFlow account or automatic uploads. Each capture saves as a PNG in your configured screenshot folder. Starting a new capture automatically saves any unsaved edits to the previous screenshot. Each automatic save gets a unique filename. Screenshots already saved with no further edits are not saved again. Save PNG saves directly to that same configured folder; sharing creates a temporary PNG on your computer.
 
-There is no discard prompt when starting another capture. If saving a new capture fails, SnipCanvas opens it in the editor and explains the error so you can save it elsewhere. If saving previous edits fails, the previous screenshot stays open and the new capture does not start.
+There is no discard prompt when starting another capture. If saving a new capture fails, SnapFlow opens it in the editor and explains the error so you can save it elsewhere. If saving previous edits fails, the previous screenshot stays open and the new capture does not start.
 
 ## Share a screenshot
 
@@ -35,19 +36,19 @@ After capturing and editing, click **Share**:
 - **Email:** copy the screenshot and open a draft in your default email app. Paste the image if supported, or use **Show image file** to attach the PNG. The attachment is not added automatically.
 - **Show image file:** open the PNG's folder so you can attach it or drag it into another app.
 
-SnipCanvas does not select recipients or send messages. Shared copies include your edits and are stored in `%TEMP%\SnipCanvas\SharedImages`; they remain available for attachments until you or Windows removes them. If browser clipboard pasting is unavailable, use Show image file to attach the PNG instead.
+SnapFlow does not select recipients or send messages. Shared copies include your edits and are stored in `%TEMP%\SnapFlow\SharedImages`; they remain available for attachments until you or Windows removes them. If browser clipboard pasting is unavailable, use Show image file to attach the PNG instead.
 
 ## System tray and startup
 
-Closing the window keeps SnipCanvas in the system tray, with your screenshot and edits still available. Print Screen continues to work. Click the SnipCanvas tray icon to reopen it, or right-click for **Open SnipCanvas**, **Capture an area**, **Capture a window**, **Capture full screen**, **Open screenshot folder**, **Settings**, and **Quit SnipCanvas**. The menu follows your light or dark theme. The icon may be inside Windows' hidden-icons menu.
+Closing the window keeps SnapFlow in the system tray, with your screenshot and edits still available. Print Screen continues to work. Click the SnapFlow tray icon to reopen it, or right-click for **Open SnapFlow**, **Capture an area**, **Capture a window**, **Capture full screen**, **Open screenshot folder**, **Settings**, and **Quit SnapFlow**. The menu follows your light or dark theme. The icon may be inside Windows' hidden-icons menu.
 
-Open **Settings** (the sliders icon in the app header, Ctrl+, or the tray menu), then turn on **Start with Windows** to launch SnipCanvas in the tray when you sign in. This is optional and is off by default. Clear the same option to disable it. Keep the executable in the same folder after enabling startup; if you move it, enable the option again from its new location.
+Open **Settings** (the sliders icon in the app header, Ctrl+, or the tray menu), then turn on **Start with Windows** to launch SnapFlow in the tray when you sign in. This is optional and is off by default. Clear the same option to disable it. Keep the executable in the same folder after enabling startup; if you move it, enable the option again from its new location.
 
-Use **Quit SnipCanvas** to exit completely. Unsaved screenshots and edits are saved automatically to your screenshot folder before quitting, without a confirmation prompt. If saving fails, SnipCanvas keeps the screenshot open and shows the error so you can save it elsewhere.
+Use **Quit SnapFlow** to exit completely. Unsaved screenshots and edits are saved automatically to your screenshot folder before quitting, without a confirmation prompt. If saving fails, SnapFlow keeps the screenshot open and shows the error so you can save it elsewhere.
 
-## Open SnipCanvas
+## Open SnapFlow
 
-After building a release, open `dist/SnipCanvas.exe`, or open the executable from the extracted portable ZIP. Packaged Windows x64 builds include their runtime. Keep the guide and license notices alongside portable copies. When updating, choose **Quit SnipCanvas** from the tray menu before opening the new version.
+After building a release, open `dist/SnapFlow.exe`, or open the executable from the extracted portable ZIP. Packaged Windows x64 builds include their runtime. Keep the guide and license notices alongside portable copies. When updating, choose **Quit SnapFlow** from the tray menu before opening the new version.
 
 ## Capture and edit
 
@@ -57,10 +58,10 @@ The capture preview follows your selected light or dark app theme, with a rounde
 
 Use the trash button to remove the current screenshot from the editor. Saved files and the clipboard are unchanged. **Undo** in the banner that appears restores the image and its edits until you take another screenshot or open another one.
 
-Use **Open folder** at the bottom of the editor to open your current save location in File Explorer. This is also available on the home screen, in Settings beside Screenshot folder, and in the tray menu. If the folder does not exist yet, SnipCanvas creates it. The bottom bar also shows whether the screenshot is **Saved** or has **Unsaved edits**, and the image size.
+Use **Open folder** at the bottom of the editor to open your current save location in File Explorer. This is also available on the home screen, in Settings beside Screenshot folder, and in the tray menu. If the folder does not exist yet, SnapFlow creates it. The bottom bar also shows whether the screenshot is **Saved** or has **Unsaved edits**, and the image size.
 
 - **Capture an area:** drag to select the area you want. A live size badge follows the selection. Press Esc or right-click to cancel.
-- **Capture a window:** move over a window to see it highlighted with its title, then click to capture the whole window, excluding other windows covering it. SnipCanvas briefly brings the selected window forward to resume background video, then uses Windows Graphics Capture to include GPU-rendered content. Press Esc to cancel. Content protected by the app or Windows may still appear black.
+- **Capture a window:** move over a window to see it highlighted with its title, then click to capture the whole window, excluding other windows covering it. SnapFlow briefly brings the selected window forward to resume background video, then uses Windows Graphics Capture to include GPU-rendered content. Press Esc to cancel. Content protected by the app or Windows may still appear black.
 - **Full screen:** capture your entire main screen.
 - **Arrow (A):** drag from the arrow's tail to its tip.
 - **Box (R):** drag to draw a rectangle around something.
@@ -79,17 +80,17 @@ Tool letters work whenever a screenshot is open. Below about 1000 px of window w
 
 To change the shortcut, open **Settings > Capture shortcut**, click **Change**, press your new combination, and click **Save**. Conflicting shortcuts are rejected. Your choice is remembered after restarting; **Use Print Screen** restores the default.
 
-Keep SnipCanvas running, then press **Print Screen** to capture an area from another app. The shortcut also works while SnipCanvas is minimized or in the tray. Choosing **Quit SnipCanvas** releases the key.
+Keep SnapFlow running, then press **Print Screen** to capture an area from another app. The shortcut also works while SnapFlow is minimized or in the tray. Choosing **Quit SnapFlow** releases the key.
 
-The shortcut is shown at the bottom right of the window; click it to change it. If another app is using the key, a banner explains this and offers **Try again** and **Change shortcut**. Close other screenshot apps and extra SnipCanvas windows, then try again.
+The shortcut is shown at the bottom right of the window; click it to change it. If another app is using the key, a banner explains this and offers **Try again** and **Change shortcut**. Close other screenshot apps and extra SnapFlow windows, then try again.
 
-If Windows screen snipping opens instead, turn off **Settings > Accessibility > Keyboard > Use the Print Screen key to open screen capture**. You may need to sign out or restart Windows for the change to take effect. SnipCanvas does not change this setting on startup. Alt+Print Screen and Windows+Shift+S keep their existing behavior.
+If Windows screen snipping opens instead, turn off **Settings > Accessibility > Keyboard > Use the Print Screen key to open screen capture**. You may need to sign out or restart Windows for the change to take effect. SnapFlow does not change this setting on startup. Alt+Print Screen and Windows+Shift+S keep their existing behavior.
 
-Within SnipCanvas, **Ctrl+N** starts an area capture, **Ctrl+C** copies the image, **Ctrl+S** saves to your screenshot folder, and **Ctrl+,** opens Settings. Esc returns from Settings to the editor. Editing and exporting preserve the image's pixel dimensions unless you crop it.
+Within SnapFlow, **Ctrl+N** starts an area capture, **Ctrl+C** copies the image, **Ctrl+S** saves to your screenshot folder, and **Ctrl+,** opens Settings. Esc returns from Settings to the editor. Editing and exporting preserve the image's pixel dimensions unless you crop it.
 
 ## Settings
 
-Open **Settings > Appearance** and choose **System**, **Dark** or **Light**. System, the default for new installations, follows your Windows app theme and changes with it; earlier explicit choices are kept. Changing the theme does not change screenshot colors. Settings also contains the capture shortcut, automatic clipboard copying, the screenshot save folder, whether recent screenshots are shown on the home screen, starting with Windows, and a **Quit SnipCanvas** button. Switches apply immediately. Use **Change...** beside the screenshot folder to change where new screenshots are saved; existing files are not moved.
+Open **Settings > Appearance** and choose **System**, **Dark** or **Light**. System, the default for new installations, follows your Windows app theme and changes with it; earlier explicit choices are kept. Changing the theme does not change screenshot colors. Settings also contains the capture shortcut, automatic clipboard copying, the screenshot save folder, whether recent screenshots are shown on the home screen, starting with Windows, and a **Quit SnapFlow** button. Switches apply immediately. Use **Change...** beside the screenshot folder to change where new screenshots are saved; existing files are not moved.
 
 ## Capture details
 
@@ -115,7 +116,7 @@ For a normal source build, run `dotnet build -c Release`. Tests are maintained u
 
 ## Installer
 
-Run `dist/SnipCanvas-Setup.exe` for a per-user installation with a Start menu shortcut, optional desktop shortcut, and Windows uninstall entry. The default location is `%LOCALAPPDATA%\Programs\SnipCanvas`. Saved screenshots and preferences are retained on uninstall. Quit the app from its tray before updating or uninstalling.
+Run `dist/SnapFlow-Setup.exe` for a per-user installation with a Start menu shortcut, optional desktop shortcut, and Windows uninstall entry. The default location is `%LOCALAPPDATA%\Programs\SnapFlow`. Saved screenshots and preferences are retained on uninstall. Quit the app from its tray before updating or uninstalling.
 
 The release script also builds the installer. Inno Setup 6 is required; use it under its applicable license terms. To package an already-built executable, run `powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1`. The script accepts `-Compiler` for a custom ISCC.exe path. The portable executable, ZIP, and installer are the same app version; hashes are in `dist/SHA256.txt`.
 
@@ -123,4 +124,9 @@ The release script also builds the installer. Inno Setup 6 is required; use it u
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, regression checks, and pull requests. Report ordinary bugs through Issues and suspected vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
-SnipCanvas is released under the [MIT license](LICENSE). Bundled runtime notices are documented in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+SnapFlow is released under the [MIT license](LICENSE). Bundled runtime notices are documented in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+
+## Automatic date folders
+
+SnapFlow organises each new capture into a local `YYYY/MM/DD` folder below your selected screenshot folder. The Recent screenshots section searches these date folders automatically, so you can keep a clean archive without losing the quick-access view. No account or cloud upload is required.
