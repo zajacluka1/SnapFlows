@@ -12,7 +12,7 @@ jobs:
   package:
     name: Build SnapFlows Store MSIX
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -27,9 +27,9 @@ jobs:
       - name: Add MSBuild to PATH
         uses: microsoft/setup-msbuild@v3
 
-      - name: Generate branded artwork and run Windows smoke tests
+      - name: Generate branded artwork and run the full Windows regression suite
         shell: pwsh
-        run: ./check.ps1 -SelfContained -Checks self-test
+        run: ./check.ps1 -SelfContained
 
       - name: Apply and verify registered Microsoft Store identity
         shell: pwsh
@@ -56,4 +56,13 @@ jobs:
           name: snapflows-store-upload-${{ github.run_number }}
           path: Packaging/AppPackages/
           if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Windows test evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: snapflows-msix-test-evidence-${{ github.run_number }}
+          path: .checks/
+          if-no-files-found: warn
           retention-days: 14
