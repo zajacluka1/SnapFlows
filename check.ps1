@@ -8,7 +8,7 @@ Set-Location -LiteralPath $PSScriptRoot
 
 dotnet build SnipCanvas.csproj -c Release -r win-x64 --self-contained true -p:EnableDiagnostics=true
 if ($LASTEXITCODE -ne 0) { throw 'Diagnostic build failed.' }
-$testExe = Join-Path $PSScriptRoot 'bin/Release/net8.0-windows10.0.19041.0/win-x64/SnapFlow.exe'
+$testExe = Join-Path $PSScriptRoot 'bin/Release/net8.0-windows10.0.19041.0/win-x64/SnapFlows.exe'
 $checkFolder = Join-Path $PSScriptRoot '.checks'
 New-Item -ItemType Directory -Path $checkFolder -Force | Out-Null
 foreach ($check in $Checks) {

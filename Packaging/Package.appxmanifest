@@ -4,11 +4,11 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap rescap">
-  <Identity Name="org.zajacluka1.SnapFlow.CI" Publisher="CN=GitHub Actions CI" Version="1.0.0.0" />
+  <Identity Name="org.zajacluka1.SnapFlows.CI" Publisher="CN=GitHub Actions CI" Version="1.0.0.0" />
   <Properties>
-    <DisplayName>SnapFlow</DisplayName>
-    <PublisherDisplayName>SnapFlow contributors</PublisherDisplayName>
-    <Description>SnapFlow — Windows screenshot capture and editing.</Description>
+    <DisplayName>SnapFlows</DisplayName>
+    <PublisherDisplayName>SnapFlows contributors</PublisherDisplayName>
+    <Description>SnapFlows — Windows screenshot capture and editing.</Description>
     <Logo>Images\StoreLogo.png</Logo>
   </Properties>
   <Dependencies>
@@ -16,8 +16,8 @@
   </Dependencies>
   <Resources><Resource Language="en-US" /></Resources>
   <Applications>
-    <Application Id="SnapFlow" Executable="SnapFlow.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="SnapFlow" Description="SnapFlow — Windows screenshot capture and editing." BackgroundColor="transparent" Square150x150Logo="Images\Square150x150Logo.png" Square44x44Logo="Images\Square44x44Logo.png" />
+    <Application Id="SnapFlows" Executable="SnapFlows.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="SnapFlows" Description="SnapFlows — Windows screenshot capture and editing." BackgroundColor="transparent" Square150x150Logo="Images\Square150x150Logo.png" Square44x44Logo="Images\Square44x44Logo.png" />
     </Application>
   </Applications>
   <Capabilities><rescap:Capability Name="runFullTrust" /></Capabilities>

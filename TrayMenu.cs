@@ -36,7 +36,7 @@ internal sealed partial class MainWindow
             menu.Items.Add(item);
         }
         void Line() => menu.Items.Add(new Forms.ToolStripSeparator { Margin = new Forms.Padding(0, Px(3), 0, Px(3)) });
-        Add("Open SnapFlow", "@app", RestoreFromTray, bold: true);
+        Add("Open SnapFlows", "@app", RestoreFromTray, bold: true);
         Add("Capture an area", "area", async () => await Take("Area"));
         Add("Capture a window", "window", async () => await Take("Window"));
         Add("Capture full screen", "screen", async () => await Take("Screen"));
@@ -44,7 +44,7 @@ internal sealed partial class MainWindow
         Add("Open screenshot folder", "folder", OpenScreenshotFolder);
         Add("Settings", "settings", ShowSettings);
         Line();
-        Add("Quit SnapFlow", "power", Quit);
+        Add("Quit SnapFlows", "power", Quit);
         menu.HandleCreated += (_, _) => Theme.RoundCorners(menu.Handle);
         return menu;
     }
