@@ -64,5 +64,6 @@ jobs:
         with:
           name: snapflows-msix-test-evidence-${{ github.run_number }}
           path: .checks/
+          include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14
