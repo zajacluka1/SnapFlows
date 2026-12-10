@@ -1,4 +1,6 @@
+param([switch]$SelfContained = $true)
 $ErrorActionPreference = 'Stop'
+$publishSelfContained = $SelfContained.IsPresent.ToString().ToLowerInvariant()
 Set-Location -LiteralPath $PSScriptRoot
 
 # Run on an interactive Windows desktop. Installed copies are separate.
@@ -6,13 +8,13 @@ if (Get-Process SnapFlows -ErrorAction SilentlyContinue | Where-Object { $_.Path
     throw 'Quit SnapFlows running from this checkout before building a release.'
 }
 
-$checkOutput = & (Join-Path $PSScriptRoot 'check.ps1')
+$checkOutput = & (Join-Path $PSScriptRoot 'check.ps1') -SelfContained:$($SelfContained.IsPresent)
 $checkOutput | Write-Output
 $results = @($checkOutput | Where-Object { $_ -like 'PASS:*' } | ForEach-Object { "- $_" })
 $checkFolder = Join-Path $PSScriptRoot '.checks'
 $stage = Join-Path $checkFolder ('release-' + [Guid]::NewGuid().ToString('N'))
 
-dotnet publish SnipCanvas.csproj -c Release -r win-x64 --self-contained true -p:EnableDiagnostics=false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o $stage
+dotnet publish SnipCanvas.csproj -c Release -r win-x64 --self-contained $publishSelfContained -p:EnableDiagnostics=false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o $stage
 if ($LASTEXITCODE -ne 0) { throw 'Release publish failed.' }
 $exe = Join-Path $stage 'SnapFlows.exe'
 $hash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash
@@ -27,7 +29,7 @@ $version = (Get-Item -LiteralPath $exe).VersionInfo.ProductVersion
 $report = @(
     '# Release checks', '',
     "Version: $version", "Checked: $([DateTime]::UtcNow.ToString('yyyy-MM-dd HH:mm')) UTC", '',
-    'Self-contained Windows x64 diagnostic build; shipping build excludes diagnostic code.', '',
+    if ($SelfContained.IsPresent) { 'Self-contained Windows x64 diagnostic build; shipping build excludes diagnostic code.' } else { 'Framework-dependent Windows x64 diagnostic build; shipping build excludes diagnostic code.' }, '',
     $results, '',
     "SHA-256: $hash", '',
     'These automated checks do not replace manual verification on Windows 10, mixed-DPI displays, or recipient apps.',

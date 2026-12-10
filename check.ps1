@@ -1,4 +1,5 @@
 param(
+    [switch]$SelfContained = $true,
     [ValidateSet('self-test', 'escape-check', 'window-check', 'tray-check', 'text-check', 'editable-text-check', 'visual-check', 'redesign-check', 'capture-preview-check')]
     [string[]]$Checks = @('self-test', 'escape-check', 'window-check', 'tray-check', 'text-check', 'editable-text-check', 'visual-check', 'redesign-check', 'capture-preview-check')
 )
@@ -6,7 +7,8 @@ $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 & (Join-Path $PSScriptRoot 'assets/build-icons.ps1')
 
-dotnet build SnipCanvas.csproj -c Release -r win-x64 --self-contained true -p:EnableDiagnostics=true
+$publishSelfContained = $SelfContained.IsPresent.ToString().ToLowerInvariant()
+dotnet build SnipCanvas.csproj -c Release -r win-x64 --self-contained $publishSelfContained -p:EnableDiagnostics=true
 if ($LASTEXITCODE -ne 0) { throw 'Diagnostic build failed.' }
 $testExe = Join-Path $PSScriptRoot 'bin/Release/net8.0-windows10.0.19041.0/win-x64/SnapFlows.exe'
 $checkFolder = Join-Path $PSScriptRoot '.checks'
