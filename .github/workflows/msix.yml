@@ -4,26 +4,13 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-    inputs:
-      package_identity_name:
-        description: "Exact Package/Identity Name from Partner Center (leave empty for CI-only validation)"
-        required: false
-        type: string
-      publisher:
-        description: "Exact Publisher subject from Partner Center (for example: CN=...)"
-        required: false
-        type: string
-      publisher_display_name:
-        description: "Publisher display name shown in Windows"
-        required: false
-        type: string
 
 permissions:
   contents: read
 
 jobs:
   package:
-    name: Build SnapFlows MSIX
+    name: Build SnapFlows Store MSIX
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
@@ -44,60 +31,9 @@ jobs:
         shell: pwsh
         run: ./check.ps1 -Checks self-test
 
-      - name: Configure package identity
+      - name: Apply and verify registered Microsoft Store identity
         shell: pwsh
-        env:
-          PACKAGE_IDENTITY_NAME: ${{ inputs.package_identity_name }}
-          PACKAGE_PUBLISHER: ${{ inputs.publisher }}
-          PACKAGE_PUBLISHER_DISPLAY_NAME: ${{ inputs.publisher_display_name }}
-        run: |
-          $values = @($env:PACKAGE_IDENTITY_NAME, $env:PACKAGE_PUBLISHER, $env:PACKAGE_PUBLISHER_DISPLAY_NAME)
-          $provided = @($values | Where-Object { ![string]::IsNullOrWhiteSpace($_) }).Count
-          if ($provided -ne 0 -and $provided -ne 3) {
-              throw 'For a Store candidate, supply all three Partner Center identity fields. Leave all three empty for CI-only validation.'
-          }
-          if ($provided -eq 3) {
-              $identityName = $env:PACKAGE_IDENTITY_NAME.Trim()
-              $publisher = $env:PACKAGE_PUBLISHER.Trim()
-              $publisherDisplayName = $env:PACKAGE_PUBLISHER_DISPLAY_NAME.Trim()
-              if ($identityName -notmatch '^[A-Za-z0-9.-]{3,50}$') {
-                  throw 'Package identity name must be 3-50 characters and contain only letters, digits, periods, or hyphens.'
-              }
-              if ([string]::IsNullOrWhiteSpace($publisher) -or $publisher.Length -gt 256) {
-                  throw 'Publisher must be the exact non-empty subject string supplied by Partner Center.'
-              }
-              if ([string]::IsNullOrWhiteSpace($publisherDisplayName) -or $publisherDisplayName.Length -gt 256) {
-                  throw 'Publisher display name must be non-empty and no longer than 256 characters.'
-              }
-              $channel = 'store-candidate'
-          }
-          else {
-              $identityName = 'org.zajacluka1.SnapFlows.CI'
-              $publisher = 'CN=GitHub Actions CI'
-              $publisherDisplayName = 'SnapFlows CI only'
-              $channel = 'ci-validation-only'
-          }
-          $manifestPath = 'Packaging/Package.appxmanifest'
-          [xml]$manifest = Get-Content -LiteralPath $manifestPath
-          $identityNode = $manifest.SelectSingleNode("/*[local-name()='Package']/*[local-name()='Identity']")
-          $propertiesNode = $manifest.SelectSingleNode("/*[local-name()='Package']/*[local-name()='Properties']")
-          $visualElements = $manifest.SelectSingleNode("/*[local-name()='Package']/*[local-name()='Applications']/*[local-name()='Application']/*[local-name()='VisualElements']")
-          if ($null -eq $identityNode -or $null -eq $propertiesNode -or $null -eq $visualElements) {
-              throw 'The MSIX manifest does not contain the expected identity and visual elements.'
-          }
-          $displayNameNode = $propertiesNode.SelectSingleNode("*[local-name()='DisplayName']")
-          $publisherDisplayNameNode = $propertiesNode.SelectSingleNode("*[local-name()='PublisherDisplayName']")
-          if ($null -eq $displayNameNode -or $null -eq $publisherDisplayNameNode) {
-              throw 'The MSIX manifest is missing publisher or display-name properties.'
-          }
-          $identityNode.SetAttribute('Name', $identityName)
-          $identityNode.SetAttribute('Publisher', $publisher)
-          $displayNameNode.InnerText = 'SnapFlows'
-          $publisherDisplayNameNode.InnerText = $publisherDisplayName
-          $visualElements.SetAttribute('DisplayName', 'SnapFlows')
-          $manifest.Save((Join-Path $PWD $manifestPath))
-          "MSIX_CHANNEL=$channel" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-          "Package channel: $channel"
+        run: ./Packaging/Set-StoreIdentity.ps1
 
       - name: Build MSIX upload package
         shell: pwsh
@@ -114,10 +50,10 @@ jobs:
           }
           $uploads | ForEach-Object { Write-Output ("MSIX upload: " + $_.FullName) }
 
-      - name: Upload MSIX artifact
+      - name: Upload Store package artifact
         uses: actions/upload-artifact@v7
         with:
-          name: snapflows-${{ env.MSIX_CHANNEL }}-${{ github.run_number }}
+          name: snapflows-store-upload-${{ github.run_number }}
           path: Packaging/AppPackages/
           if-no-files-found: error
           retention-days: 14
