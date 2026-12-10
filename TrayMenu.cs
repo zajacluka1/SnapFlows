@@ -52,7 +52,7 @@ internal sealed partial class MainWindow
     /// <summary>The tray icon needs the exact small frame from the icon file; scaling the 32 px frame down looks blurry.</summary>
     private static System.Drawing.Icon LoadTrayIcon()
     {
-        using var stream = Application.GetResourceStream(new Uri("pack://application:,,,/assets/snipcanvas.ico"))!.Stream;
+        using var stream = Application.GetResourceStream(new Uri("pack://application:,,,/assets/snapflows.ico"))!.Stream;
         using var copy = new MemoryStream();
         stream.CopyTo(copy);
         copy.Position = 0;
@@ -82,7 +82,7 @@ internal sealed partial class MainWindow
 
     private Bitmap AppGlyph(int size)
     {
-        using var stream = Application.GetResourceStream(new Uri("pack://application:,,,/assets/snipcanvas.ico"))!.Stream;
+        using var stream = Application.GetResourceStream(new Uri("pack://application:,,,/assets/snapflows.ico"))!.Stream;
         using var copy = new MemoryStream();
         stream.CopyTo(copy);
         copy.Position = 0;
