@@ -23,10 +23,10 @@ internal static class Theme
         "Accent", "AccentHover", "AccentPressed", "AccentText", "Selected", "Success", "Warning", "WarningSoft", "Danger" };
     private static readonly string[] Dark = {
         "#0F1015", "#171922", "#0B0C10", "#0E0F14", "#20222D", "#282B38", "#262935", "#363A4A", "#F1F2F8", "#A0A5BA", "#7D839A",
-        "#6C5CF6", "#7F70FF", "#5A4BE0", "#B8AEFF", "#2A2550", "#3DD68C", "#F5B74A", "#2B2213", "#FF6B6B" };
+        "#12A995", "#2BC5B2", "#087E70", "#B5F8EA", "#173D39", "#3DD68C", "#F5B74A", "#2B2213", "#FF6B6B" };
     private static readonly string[] Light = {
         "#F3F4F8", "#FFFFFF", "#E8EAF1", "#F6F7FB", "#EEF0F6", "#E4E7F0", "#E0E3EC", "#CDD1DE", "#171A2B", "#5B6178", "#6E748D",
-        "#5B4BEB", "#6B5CF5", "#4A3BD6", "#5844D9", "#ECE9FF", "#12915A", "#B26A00", "#FFF4DF", "#D63B3B" };
+        "#078A79", "#0BA18D", "#067363", "#087E70", "#DDF8F3", "#12915A", "#B26A00", "#FFF4DF", "#D63B3B" };
 
     internal static readonly FontFamily Font = new("Segoe UI Variable Text, Segoe UI");
 
