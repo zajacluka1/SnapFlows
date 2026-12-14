@@ -302,7 +302,7 @@ internal sealed partial class MainWindow
 
         var recentHeader = new DockPanel { Margin = new Thickness(0, 34, 0, 12) };
         var folderActions = new StackPanel { Orientation = Orientation.Horizontal };
-        var todayFolder = Ui.Styled("LinkButton", Ui.IconLabel("calendar-days", "Today", out _, 16), OpenTodayFolder, "Open today's date folder in File Explorer", "Open today's folder");
+        var todayFolder = Ui.Styled("LinkButton", Ui.IconLabel("refresh", "Today", out _, 16), OpenTodayFolder, "Open today's date folder in File Explorer", "Open today's folder");
         var folder = Ui.Styled("LinkButton", Ui.IconLabel("folder", "All screenshots", out _, 16), OpenScreenshotFolder, "Open your screenshot folder in File Explorer", "Open screenshot folder");
         folderActions.Children.Add(todayFolder); folderActions.Children.Add(folder);
         DockPanel.SetDock(folderActions, Dock.Right); recentHeader.Children.Add(folderActions);
