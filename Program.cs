@@ -367,6 +367,17 @@ internal sealed partial class MainWindow : Window
         catch (Exception ex) { Dialogs.Problem(this, "The folder couldn't be opened", "Check the screenshot folder in Settings.", ex.Message); }
     }
 
+    private void OpenTodayFolder()
+    {
+        try
+        {
+            string today = System.IO.Path.Combine(preferences.SaveFolder, DateTime.Now.ToString("yyyy"), DateTime.Now.ToString("MM"), DateTime.Now.ToString("dd"));
+            Directory.CreateDirectory(today);
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(today) { UseShellExecute = true });
+        }
+        catch (Exception ex) { Dialogs.Problem(this, "Today's folder couldn't be opened", "Check the screenshot folder in Settings.", ex.Message); }
+    }
+
     private static void RevealFile(string path) =>
         System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", "/select,\"" + path + "\"") { UseShellExecute = true });
 

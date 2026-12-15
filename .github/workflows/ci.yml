@@ -1,5 +1,9 @@
 name: CI
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
   pull_request:
@@ -39,6 +43,7 @@ jobs:
           & ./tests/RuntimeSmoke.ps1 -ExecutablePath $exe -ExpectedTitle $env:APP_NAME
       - name: Upload Windows test evidence
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: ${{ github.event.repository.name }}-windows-test-evidence-${{ github.run_number }}
