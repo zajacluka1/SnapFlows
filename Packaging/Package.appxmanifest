@@ -7,7 +7,7 @@
   <Identity
     Name="PPVL.SnapFlows"
     Publisher="CN=EBB6EC99-7BEB-45B7-BC71-9C6EB8521731"
-    Version="1.0.0.0" />
+    Version="1.0.1.0" />
   <Properties>
     <DisplayName>SnapFlows</DisplayName>
     <PublisherDisplayName>PPV_L</PublisherDisplayName>
