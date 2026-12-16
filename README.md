@@ -58,7 +58,7 @@ The capture preview follows your selected light or dark app theme, with a rounde
 
 Use the trash button to remove the current screenshot from the editor. Saved files and the clipboard are unchanged. **Undo** in the banner that appears restores the image and its edits until you take another screenshot or open another one.
 
-Use **Open folder** at the bottom of the editor to open your current save location in File Explorer. This is also available on the home screen, in Settings beside Screenshot folder, and in the tray menu. If the folder does not exist yet, SnapFlows creates it. The bottom bar also shows whether the screenshot is **Saved** or has **Unsaved edits**, and the image size.
+Use **Open folder** at the bottom of the editor to open your current save location in File Explorer. On the home screen, **Today** opens the current `YYYY/MM/DD` folder directly, while **All screenshots** opens the selected root folder. The root folder is also available in Settings beside Screenshot folder and in the tray menu. If the folder does not exist yet, SnapFlows creates it. The bottom bar also shows whether the screenshot is **Saved** or has **Unsaved edits**, and the image size.
 
 - **Capture an area:** drag to select the area you want. A live size badge follows the selection. Press Esc or right-click to cancel.
 - **Capture a window:** move over a window to see it highlighted with its title, then click to capture the whole window, excluding other windows covering it. SnapFlows briefly brings the selected window forward to resume background video, then uses Windows Graphics Capture to include GPU-rendered content. Press Esc to cancel. Content protected by the app or Windows may still appear black.

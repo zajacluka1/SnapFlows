@@ -1,12 +1,16 @@
 name: MSIX
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
   pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   package:
@@ -41,6 +45,17 @@ jobs:
           msbuild "Packaging/SnapFlows.Package.wapproj" /m /restore /p:Platform=x64 /p:Configuration=Release /p:SelfContained=true /p:UapAppxPackageBuildMode=CI /p:AppxBundle=Never /p:AppxPackageSigningEnabled=false /p:GenerateAppInstallerFile=false
           if ($LASTEXITCODE -ne 0) { throw 'MSIX packaging failed.' }
 
+      - name: Build self-contained Windows app archive
+        shell: pwsh
+        run: |
+          dotnet publish SnipCanvas.csproj -c Release -r win-x64 --self-contained true -p:EnableDiagnostics=false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o dist
+          if ($LASTEXITCODE -ne 0) { throw 'Self-contained Windows app build failed.' }
+          $exe = Join-Path 'dist' 'SnapFlows.exe'
+          if (!(Test-Path -LiteralPath $exe)) { throw 'Self-contained executable was not produced.' }
+          $archive = 'SnapFlows-win-x64-self-contained.zip'
+          Compress-Archive -Path 'dist/*' -DestinationPath $archive -Force
+          if (!(Test-Path -LiteralPath $archive)) { throw 'Self-contained app archive was not created.' }
+
       - name: Verify MSIX upload output
         shell: pwsh
         run: |
@@ -50,16 +65,25 @@ jobs:
           }
           $uploads | ForEach-Object { Write-Output ("MSIX upload: " + $_.FullName) }
 
-      - name: Upload Store package artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: snapflows-store-upload-${{ github.run_number }}
-          path: Packaging/AppPackages/
-          if-no-files-found: error
-          retention-days: 14
+      - name: Publish Store package as a GitHub prerelease asset
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "store-build-$env:GITHUB_RUN_ID"
+          $uploads = @(Get-ChildItem -LiteralPath 'Packaging/AppPackages' -Filter '*.msixupload' -Recurse -File)
+          if ($uploads.Count -eq 0) { throw 'No .msixupload file is available to publish.' }
+          gh release create $tag --target $env:GITHUB_SHA --title "$env:GITHUB_REPOSITORY Store build $env:GITHUB_RUN_NUMBER" --notes "Automated Microsoft Store upload package. Built from $env:GITHUB_SHA on branch $env:GITHUB_REF_NAME." --prerelease
+          if ($LASTEXITCODE -ne 0) { throw 'Could not create the prerelease.' }
+          $archive = 'SnapFlows-win-x64-self-contained.zip'
+          if (!(Test-Path -LiteralPath $archive)) { throw "Self-contained archive not found: $archive" }
+          $paths = @($uploads | ForEach-Object { $_.FullName }) + @($archive)
+          gh release upload $tag $paths --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Could not upload the Store package to the prerelease.' }
 
       - name: Upload Windows test evidence
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: snapflows-msix-test-evidence-${{ github.run_number }}
