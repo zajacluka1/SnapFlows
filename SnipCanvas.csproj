@@ -11,7 +11,7 @@
     <Product>SnapFlows</Product>
     <Title>SnapFlows</Title>
     <Description>Screenshot capture with automatic date-based local organisation.</Description>
-    <Version>1.0.0</Version>
+    <Version>1.0.2</Version>
     <Authors>SnapFlows contributors</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <EnableDiagnostics Condition="'$(EnableDiagnostics)' == ''">false</EnableDiagnostics>
