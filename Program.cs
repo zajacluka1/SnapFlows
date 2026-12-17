@@ -203,9 +203,9 @@ internal sealed partial class MainWindow : Window
     internal static string SavePreviousScreenshot(BitmapSource image, string folder)
     {
         DateTime capturedAt = DateTime.Now;
-        string datedFolder = System.IO.Path.Combine(folder, capturedAt.ToString("yyyy"), capturedAt.ToString("MM"), capturedAt.ToString("dd"));
+        string datedFolder = System.IO.Path.Combine(folder, capturedAt.ToString("yyyy", CultureInfo.InvariantCulture), capturedAt.ToString("MM", CultureInfo.InvariantCulture), capturedAt.ToString("dd", CultureInfo.InvariantCulture));
         Directory.CreateDirectory(datedFolder);
-        string path = System.IO.Path.Combine(datedFolder, "SnapFlows-" + capturedAt.ToString("yyyy-MM-dd-HHmmss-fff") + "-" + Guid.NewGuid().ToString("N") + ".png");
+        string path = System.IO.Path.Combine(datedFolder, "SnapFlows-" + capturedAt.ToString("yyyy-MM-dd-HHmmss-fff", CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N") + ".png");
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(image));
         using (var file = new FileStream(path, FileMode.CreateNew, FileAccess.Write)) encoder.Save(file);
@@ -371,7 +371,8 @@ internal sealed partial class MainWindow : Window
     {
         try
         {
-            string today = System.IO.Path.Combine(preferences.SaveFolder, DateTime.Now.ToString("yyyy"), DateTime.Now.ToString("MM"), DateTime.Now.ToString("dd"));
+            DateTime todayDate = DateTime.Now;
+            string today = System.IO.Path.Combine(preferences.SaveFolder, todayDate.ToString("yyyy", CultureInfo.InvariantCulture), todayDate.ToString("MM", CultureInfo.InvariantCulture), todayDate.ToString("dd", CultureInfo.InvariantCulture));
             Directory.CreateDirectory(today);
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(today) { UseShellExecute = true });
         }
