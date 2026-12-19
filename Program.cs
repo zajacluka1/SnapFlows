@@ -20,6 +20,7 @@ internal static class Program
         var app = new Application();
         app.DispatcherUnhandledException += (_, e) => { MessageBox.Show("SnapFlows could not complete that action.\n\nDetails: " + e.Exception.Message, "SnapFlows"); e.Handled = true; };
 #if SNIPCANVAS_DIAGNOSTICS
+        if (Array.Exists(args, a => a == "--security-primitives-check")) { SelfTest.SecurityPrimitivesCheck(); return; }
         if (Array.Exists(args, a => a == "--self-test")) { SelfTest.Run(); return; }
         if (Array.Exists(args, a => a == "--visual-check")) { SelfTest.VisualCheck(); return; }
         if (Array.Exists(args, a => a == "--tray-check")) { SelfTest.TrayCheck(); return; }
