@@ -1,7 +1,7 @@
 param(
     [switch]$SelfContained = $true,
-    [ValidateSet('self-test', 'escape-check', 'window-check', 'tray-check', 'text-check', 'editable-text-check', 'visual-check', 'redesign-check', 'capture-preview-check')]
-    [string[]]$Checks = @('self-test', 'escape-check', 'window-check', 'tray-check', 'text-check', 'editable-text-check', 'visual-check', 'redesign-check', 'capture-preview-check')
+    [ValidateSet('self-test', 'escape-check', 'window-check', 'tray-check', 'text-check', 'editable-text-check', 'visual-check', 'redesign-check', 'capture-preview-check', 'security-primitives-check')]
+    [string[]]$Checks = @('self-test', 'escape-check', 'window-check', 'tray-check', 'text-check', 'editable-text-check', 'visual-check', 'redesign-check', 'capture-preview-check', 'security-primitives-check')
 )
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
