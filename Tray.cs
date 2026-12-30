@@ -48,6 +48,27 @@ internal sealed partial class MainWindow
         catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is InvalidOperationException) { }
     }
 
+    internal void Quit()
+    {
+        if (busy || !IsEnabled) return;
+        CancelDrag();
+        if (dirty && bitmap != null)
+        {
+            try
+            {
+                SavePreviousScreenshot(bitmap, preferences.SaveFolder);
+                dirty = false;
+            }
+            catch (Exception ex)
+            {
+                ShowEditor(); RestoreFromTray();
+                Dialogs.Problem(this, "SnapFlows is still open", "Your screenshot couldn't be saved, so it was kept open to protect your edits. Choose another screenshot folder in Settings, then quit again.", ex.Message);
+                return;
+            }
+        }
+        exiting = true; Close();
+    }
+
     private void DisposeTray()
     {
         if (tray != null) { tray.Visible = false; tray.Dispose(); }
