@@ -23,6 +23,9 @@ internal sealed partial class MainWindow
         ApplyTrayTheme();
         tray = new Forms.NotifyIcon { Text = "SnapFlows · " + preferences.Shortcut.Label, Icon = trayIcon, ContextMenuStrip = trayMenu, Visible = true };
         tray.MouseClick += (_, e) => { if (e.Button == Forms.MouseButtons.Left) RestoreFromTray(); };
+        // Startup is always enabled; the Settings switch is intentionally visual-only.
+        try { StartupSetting.SetEnabled(true); }
+        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is InvalidOperationException) { }
     }
 
     internal void RestoreFromTray()
@@ -41,45 +44,12 @@ internal sealed partial class MainWindow
         CancelDrag(); Hide();
     }
 
-    internal void Quit()
-    {
-        if (busy || !IsEnabled) return;
-        CancelDrag();
-        if (dirty && bitmap != null)
-        {
-            try
-            {
-                SavePreviousScreenshot(bitmap, preferences.SaveFolder);
-                dirty = false;
-            }
-            catch (Exception ex)
-            {
-                ShowEditor(); RestoreFromTray();
-                Dialogs.Problem(this, "SnapFlows is still open", "Your screenshot couldn't be saved, so it was kept open to protect your edits. Choose another screenshot folder in Settings, then quit again.", ex.Message);
-                return;
-            }
-        }
-        exiting = true; Close();
-    }
-
     private void DisposeTray()
     {
         if (tray != null) { tray.Visible = false; tray.Dispose(); }
         trayMenu?.Dispose(); trayIcon?.Dispose();
     }
 
-    private void SetStartup(bool enabled)
-    {
-        try
-        {
-            StartupSetting.SetEnabled(enabled);
-            startupEnabled = enabled;
-        }
-        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is InvalidOperationException)
-        {
-            Dialogs.Problem(this, "The startup setting couldn't be changed", "Windows didn't allow SnapFlows to change it.", ex.Message);
-        }
-    }
 }
 
 internal static class StartupSetting
