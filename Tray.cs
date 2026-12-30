@@ -41,25 +41,11 @@ internal sealed partial class MainWindow
         CancelDrag(); Hide();
     }
 
-    internal void Quit()
+    internal void EnableStartupByDefault()
     {
-        if (busy || !IsEnabled) return;
-        CancelDrag();
-        if (dirty && bitmap != null)
-        {
-            try
-            {
-                SavePreviousScreenshot(bitmap, preferences.SaveFolder);
-                dirty = false;
-            }
-            catch (Exception ex)
-            {
-                ShowEditor(); RestoreFromTray();
-                Dialogs.Problem(this, "SnapFlows is still open", "Your screenshot couldn't be saved, so it was kept open to protect your edits. Choose another screenshot folder in Settings, then quit again.", ex.Message);
-                return;
-            }
-        }
-        exiting = true; Close();
+        startupEnabled = true;
+        try { StartupSetting.SetEnabled(true); }
+        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is InvalidOperationException) { }
     }
 
     private void DisposeTray()
@@ -68,18 +54,6 @@ internal sealed partial class MainWindow
         trayMenu?.Dispose(); trayIcon?.Dispose();
     }
 
-    private void SetStartup(bool enabled)
-    {
-        try
-        {
-            StartupSetting.SetEnabled(enabled);
-            startupEnabled = enabled;
-        }
-        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is InvalidOperationException)
-        {
-            Dialogs.Problem(this, "The startup setting couldn't be changed", "Windows didn't allow SnapFlows to change it.", ex.Message);
-        }
-    }
 }
 
 internal static class StartupSetting
@@ -87,11 +61,6 @@ internal static class StartupSetting
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string ValueName = "SnapFlows";
     internal static string Command => "\"" + Environment.ProcessPath + "\" --tray";
-    internal static bool IsEnabled()
-    {
-        using var key = Registry.CurrentUser.OpenSubKey(RunKey);
-        return string.Equals(key?.GetValue(ValueName) as string, Command, StringComparison.OrdinalIgnoreCase);
-    }
     internal static void SetEnabled(bool enabled)
     {
         using var key = Registry.CurrentUser.CreateSubKey(RunKey, true);
