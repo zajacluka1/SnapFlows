@@ -41,6 +41,13 @@ internal sealed partial class MainWindow
         CancelDrag(); Hide();
     }
 
+    internal void EnableStartupByDefault()
+    {
+        startupEnabled = true;
+        try { StartupSetting.SetEnabled(true); }
+        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is InvalidOperationException) { }
+    }
+
     internal void Quit()
     {
         if (busy || !IsEnabled) return;
@@ -68,18 +75,6 @@ internal sealed partial class MainWindow
         trayMenu?.Dispose(); trayIcon?.Dispose();
     }
 
-    private void SetStartup(bool enabled)
-    {
-        try
-        {
-            StartupSetting.SetEnabled(enabled);
-            startupEnabled = enabled;
-        }
-        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is InvalidOperationException)
-        {
-            Dialogs.Problem(this, "The startup setting couldn't be changed", "Windows didn't allow SnapFlows to change it.", ex.Message);
-        }
-    }
 }
 
 internal static class StartupSetting
@@ -87,11 +82,6 @@ internal static class StartupSetting
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string ValueName = "SnapFlows";
     internal static string Command => "\"" + Environment.ProcessPath + "\" --tray";
-    internal static bool IsEnabled()
-    {
-        using var key = Registry.CurrentUser.OpenSubKey(RunKey);
-        return string.Equals(key?.GetValue(ValueName) as string, Command, StringComparison.OrdinalIgnoreCase);
-    }
     internal static void SetEnabled(bool enabled)
     {
         using var key = Registry.CurrentUser.CreateSubKey(RunKey, true);
