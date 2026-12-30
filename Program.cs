@@ -101,6 +101,7 @@ internal sealed partial class MainWindow : Window
             globalShortcut = new GlobalCaptureShortcut(source, async () => { if (IsEnabled) await Take("Area"); }, preferences.Shortcut);
             ApplyTitleTheme();
             InitializeTray();
+            EnableStartupByDefault();
             UpdateShortcutButton();
         };
         Closed += (_, _) => {
