@@ -144,7 +144,7 @@ internal static partial class SelfTest
             Require(trayIcon.Size == System.Windows.Forms.SystemInformation.SmallIconSize, "The tray icon must use the small icon frame, not a scaled-down large one");
             var trayMenu = (System.Windows.Forms.ContextMenuStrip)Get("trayMenu")!;
             var entries = trayMenu.Items.OfType<System.Windows.Forms.ToolStripMenuItem>().ToList();
-            Require(entries.Count == 7 && trayMenu.Items.Count == 9, "The tray menu keeps its seven entries and two dividers");
+            Require(entries.Count == 6 && trayMenu.Items.Count == 8, "The tray menu keeps its six entries and two dividers");
             Require(entries.All(item => item.Image != null), "Every tray menu entry has an icon");
             Require(!string.IsNullOrEmpty(entries[1].ShortcutKeyDisplayString), "The tray menu shows the capture shortcut");
             window.ChangeTheme(false); window.ChangeTheme(true);
