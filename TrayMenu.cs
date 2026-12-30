@@ -44,7 +44,6 @@ internal sealed partial class MainWindow
         Add("Open screenshot folder", "folder", OpenScreenshotFolder);
         Add("Settings", "settings", ShowSettings);
         Line();
-        Add("Quit SnapFlows", "power", Quit);
         menu.HandleCreated += (_, _) => Theme.RoundCorners(menu.Handle);
         return menu;
     }
