@@ -151,11 +151,8 @@ internal sealed partial class MainWindow
         Row(appearance, "Theme", "System follows your Windows setting. Screenshot colors are never changed.", themeTrack);
 
         var system = Section("Windows");
-        var startup = Switch(startupEnabled, on => { SetStartup(on); return startupEnabled; }, "Start with Windows");
-        if (!startupReadable) { startup.IsEnabled = false; startup.ToolTip = "Windows didn't allow SnapFlows to read the startup setting."; }
+        var startup = Switch(startupEnabled, on => { startupEnabled = on; return startupEnabled; }, "Start with Windows");
         Row(system, "Start with Windows", "Open quietly in the system tray when you sign in.", startup);
-        Row(system, "Quit SnapFlows", "Closing the window keeps SnapFlows in the tray so your shortcut keeps working. Quit to exit completely.",
-            Ui.Styled("Button", Ui.IconLabel("power", "Quit", out _, 16), Quit, "Save any edits and exit SnapFlows", "Quit SnapFlows"));
 
         var version = typeof(MainWindow).Assembly.GetName().Version;
         var about = Ui.Text($"SnapFlows {version?.Major}.{version?.Minor}.{version?.Build}  ·  Screenshots are captured and edited on this computer. Nothing is uploaded.", 12, "Subtle", wrap: true);
