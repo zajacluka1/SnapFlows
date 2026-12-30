@@ -60,8 +60,7 @@ internal sealed partial class MainWindow
     private Action? toastActionHandler;
     private DispatcherTimer? toastTimer;
     private int thicknessLevel = 1;
-    private bool startupEnabled;
-    private bool startupReadable = true;
+    private bool startupEnabled = true;
 
     private void BuildInterface()
     {
@@ -74,8 +73,6 @@ internal sealed partial class MainWindow
         Theme.Apply(ResolveDark());
         Resources.MergedDictionaries.Add(Theme.Palette);
         SetResourceReference(BackgroundProperty, "Page"); SetResourceReference(ForegroundProperty, "Ink");
-        try { startupEnabled = StartupSetting.IsEnabled(); }
-        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException) { startupReadable = false; }
 
         var root = new Grid();
         foreach (var height in new[] { GridLength.Auto, GridLength.Auto, GridLength.Auto, new GridLength(1, GridUnitType.Star), GridLength.Auto })
